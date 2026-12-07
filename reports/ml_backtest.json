@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-07T10:28:51+00:00",
-  "git_commit": "76c1fdbe45e438a785d9dfebb19f882dbc118eda",
+  "created_utc": "2026-12-07T11:03:36+00:00",
+  "git_commit": "80116602467cb242c75e2098317decb24049f18c",
   "python": "3.12.3",
   "config": {
     "project": {
@@ -42,7 +42,8 @@
     },
     "live": {
       "forecast_deadline_ist": "09:00",
-      "job_time_ist": "19:30"
+      "job_time_ist": "19:30",
+      "foundation_models": true
     },
     "portfolio": {
       "capital_inr": 100000.0,
@@ -61,9 +62,9 @@
   "hmm_state_selection": "BIC on the first training window only",
   "hmm_first_date": "2018-04-17",
   "hmm_mean_probs": {
-    "p0": 0.390480571204751,
-    "p1": 0.3752954929549526,
-    "p2": 0.23422393584029771
+    "p0": 0.39048057120475904,
+    "p1": 0.3752954929549369,
+    "p2": 0.2342239358403018
   },
   "table": [
     {
@@ -80,20 +81,20 @@
         "ret_5",
         "ret_20"
       ],
-      "oos_r2_vs_zero": -0.003511054660325641,
-      "dm_vs_zero_stat": 1.5942951376363077,
-      "dm_p_better_than_zero": 0.9444755065613202,
-      "rank_ic_mean": -0.0011720641853086783,
+      "oos_r2_vs_zero": -0.0034676924405689924,
+      "dm_vs_zero_stat": 1.5820125031315364,
+      "dm_p_better_than_zero": 0.9430870596821704,
+      "rank_ic_mean": -0.0008783642093297597,
       "rank_ic_ci95": [
-        -0.008534436013053329,
-        0.0061903076424359715
+        -0.008250052086029015,
+        0.006493323667369496
       ],
-      "direction_acc": 0.5027144867716015,
+      "direction_acc": 0.5023630059831882,
       "direction_ci95": [
-        0.49588000588199066,
-        0.5095489676612123
+        0.49553869456898464,
+        0.5091873173973918
       ],
-      "share_predicted_up": 0.7319858156028369,
+      "share_predicted_up": 0.7316666666666667,
       "suspected_leak": false,
       "n_days": 1766,
       "n_rows": 84600,
@@ -107,24 +108,24 @@
         "ret_20",
         "vol_20"
       ],
-      "oos_r2_vs_zero": -0.003095890211211705,
-      "dm_vs_zero_stat": 1.8668822703038408,
-      "dm_p_better_than_zero": 0.9689581437867082,
-      "rank_ic_mean": 0.003651040450893989,
+      "oos_r2_vs_zero": -0.0032213880834939257,
+      "dm_vs_zero_stat": 1.907154503252075,
+      "dm_p_better_than_zero": 0.9716686120113848,
+      "rank_ic_mean": 0.0017934809995577825,
       "rank_ic_ci95": [
-        -0.003974402704610036,
-        0.011276483606398015
+        -0.005823768824728896,
+        0.009410730823844462
       ],
-      "direction_acc": 0.5064124029575785,
+      "direction_acc": 0.5064336787658087,
       "direction_ci95": [
-        0.49929063477809915,
-        0.5135341711370578
+        0.49945951787298276,
+        0.5134078396586347
       ],
-      "share_predicted_up": 0.7448581560283688,
+      "share_predicted_up": 0.745,
       "suspected_leak": false,
       "n_days": 1766,
       "n_rows": 84600,
-      "delta_r2_vs_previous": 0.00041516444911393613
+      "delta_r2_vs_previous": 0.0002463043570750667
     },
     {
       "model": "lgbm +volume",
@@ -135,24 +136,24 @@
         "vol_20",
         "volume_chg"
       ],
-      "oos_r2_vs_zero": -0.0025758668144193475,
-      "dm_vs_zero_stat": 1.1913769886858767,
-      "dm_p_better_than_zero": 0.8831670988532794,
-      "rank_ic_mean": 0.006805215055720223,
+      "oos_r2_vs_zero": -0.0024469070014583316,
+      "dm_vs_zero_stat": 1.1473117221072537,
+      "dm_p_better_than_zero": 0.8742958473839175,
+      "rank_ic_mean": 0.007333549154608437,
       "rank_ic_ci95": [
-        -0.0011207397082919528,
-        0.014731169819732399
+        -0.0004871455268545804,
+        0.015154243836071455
       ],
-      "direction_acc": 0.5076094231646986,
+      "direction_acc": 0.5074584866257581,
       "direction_ci95": [
-        0.5005746081691831,
-        0.5146442381602141
+        0.5003792387053061,
+        0.5145377345462101
       ],
-      "share_predicted_up": 0.7474468085106383,
+      "share_predicted_up": 0.7483687943262411,
       "suspected_leak": false,
       "n_days": 1766,
       "n_rows": 84600,
-      "delta_r2_vs_previous": 0.0005200233967923573
+      "delta_r2_vs_previous": 0.0007744810820355941
     },
     {
       "model": "lgbm +vix",
@@ -165,24 +166,24 @@
         "log_vix",
         "vix_chg_5"
       ],
-      "oos_r2_vs_zero": -0.02396949037803142,
-      "dm_vs_zero_stat": 3.0409319243414297,
-      "dm_p_better_than_zero": 0.9988034093115039,
-      "rank_ic_mean": 0.0026776880293258028,
+      "oos_r2_vs_zero": -0.023812902394749313,
+      "dm_vs_zero_stat": 3.0498808565250517,
+      "dm_p_better_than_zero": 0.9988383100258579,
+      "rank_ic_mean": 0.003049937426275918,
       "rank_ic_ci95": [
-        -0.005837510117869491,
-        0.011192886176521097
+        -0.005440582985739744,
+        0.01154045783829158
       ],
-      "direction_acc": 0.5081938897040436,
+      "direction_acc": 0.5076593418009122,
       "direction_ci95": [
-        0.4984880394135698,
-        0.5178997399945173
+        0.498150845430022,
+        0.5171678381718025
       ],
-      "share_predicted_up": 0.6313947990543736,
+      "share_predicted_up": 0.6334160756501181,
       "suspected_leak": false,
       "n_days": 1766,
       "n_rows": 84600,
-      "delta_r2_vs_previous": -0.021393623563612074
+      "delta_r2_vs_previous": -0.021365995393290982
     },
     {
       "model": "lgbm +relative",
@@ -197,24 +198,24 @@
         "rel_1",
         "rel_5"
       ],
-      "oos_r2_vs_zero": -0.01770477850860286,
-      "dm_vs_zero_stat": 2.3922562947031603,
-      "dm_p_better_than_zero": 0.9915754019770324,
-      "rank_ic_mean": 0.015521612639129904,
+      "oos_r2_vs_zero": -0.017744754178865563,
+      "dm_vs_zero_stat": 2.3939430724552997,
+      "dm_p_better_than_zero": 0.991613917003899,
+      "rank_ic_mean": 0.0179673246938968,
       "rank_ic_ci95": [
-        0.007802732523062145,
-        0.023240492755197663
+        0.010162681506341736,
+        0.025771967881451866
       ],
-      "direction_acc": 0.5129459849100634,
+      "direction_acc": 0.5139364413291749,
       "direction_ci95": [
-        0.503717103958981,
-        0.5221748658611458
+        0.5047049015251115,
+        0.5231679811332384
       ],
-      "share_predicted_up": 0.634775413711584,
+      "share_predicted_up": 0.6362056737588653,
       "suspected_leak": false,
       "n_days": 1766,
       "n_rows": 84600,
-      "delta_r2_vs_previous": 0.006264711869428563
+      "delta_r2_vs_previous": 0.006068148215883751
     },
     {
       "model": "lgbm +hmm",
@@ -232,29 +233,29 @@
         "p1",
         "p2"
       ],
-      "oos_r2_vs_zero": -0.028235309104286177,
-      "dm_vs_zero_stat": 4.080230440914233,
-      "dm_p_better_than_zero": 0.9999765016586983,
-      "rank_ic_mean": 0.012824467486719128,
+      "oos_r2_vs_zero": -0.028356556663610144,
+      "dm_vs_zero_stat": 4.089570540015695,
+      "dm_p_better_than_zero": 0.9999774195548146,
+      "rank_ic_mean": 0.013109007456854704,
       "rank_ic_ci95": [
-        0.0047574115073863305,
-        0.020891523466051925
+        0.0050716011772481,
+        0.021146413736461308
       ],
-      "direction_acc": 0.5059885129390992,
+      "direction_acc": 0.5062710903414442,
       "direction_ci95": [
-        0.49625859862040544,
-        0.5157184272577929
+        0.496408360629127,
+        0.5161338200537614
       ],
-      "share_predicted_up": 0.6256264775413711,
+      "share_predicted_up": 0.6268439716312056,
       "suspected_leak": false,
       "n_days": 1766,
       "n_rows": 84600,
-      "delta_r2_vs_previous": -0.010530530595683318
+      "delta_r2_vs_previous": -0.010611802484744581
     }
   ],
   "notes": [
     "Every row is scored on identical (stock, day) pairs.",
-    "Daily metrics are averaged across stocks first; CIs are Newey-West on the daily series.",
+    "Daily metrics are averaged across stocks first; CIs are Newey-West on daily series.",
     "Direction accuracy above 55% would be treated as a suspected leak."
   ]
 }

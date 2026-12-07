@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-07T10:12:04+00:00",
-  "git_commit": "21192fe9a9bd6ae5c34271b96ebf544c47bdadd3-dirty",
+  "created_utc": "2026-12-07T11:02:33+00:00",
+  "git_commit": "80116602467cb242c75e2098317decb24049f18c",
   "python": "3.12.3",
   "config": {
     "project": {
@@ -42,7 +42,8 @@
     },
     "live": {
       "forecast_deadline_ist": "09:00",
-      "job_time_ist": "19:30"
+      "job_time_ist": "19:30",
+      "foundation_models": true
     },
     "portfolio": {
       "capital_inr": 100000.0,
@@ -65,25 +66,25 @@
     "table": [
       {
         "model": "gjr_garch_t",
-        "mean_qlike": -7.032140641037158,
-        "diff_vs_ewma": -0.023434867060307264,
-        "dm_stat": -3.5480603021481603,
-        "p_two_sided": 0.0003973663965285737,
-        "p_better_than_ewma": 0.00019868319826428686,
+        "mean_qlike": -7.03214258026654,
+        "diff_vs_ewma": -0.0234368544407028,
+        "dm_stat": -3.548376716272787,
+        "p_two_sided": 0.00039689241078485804,
+        "p_better_than_ewma": 0.00019844620539242902,
         "share_stocks_beating_ewma": 0.8367346938775511
       },
       {
         "model": "garch_t",
-        "mean_qlike": -7.030104351094022,
-        "diff_vs_ewma": -0.021398577117170865,
-        "dm_stat": -2.704679628202972,
-        "p_two_sided": 0.006897195618898938,
-        "p_better_than_ewma": 0.003448597809449469,
+        "mean_qlike": -7.03007766930126,
+        "diff_vs_ewma": -0.021371943475421807,
+        "dm_stat": -2.7010182402917753,
+        "p_two_sided": 0.006973291809919344,
+        "p_better_than_ewma": 0.003486645904959672,
         "share_stocks_beating_ewma": 0.8571428571428571
       },
       {
         "model": "ewma",
-        "mean_qlike": -7.008705773976851,
+        "mean_qlike": -7.008705725825837,
         "diff_vs_ewma": 0.0,
         "dm_stat": null,
         "p_two_sided": null,
@@ -92,10 +93,10 @@
       },
       {
         "model": "rolling20",
-        "mean_qlike": -6.93402414405586,
-        "diff_vs_ewma": 0.07468162992099205,
-        "dm_stat": 12.539799062394447,
-        "p_two_sided": 9.862585363853802e-35,
+        "mean_qlike": -6.934024065835701,
+        "diff_vs_ewma": 0.07468165999013589,
+        "dm_stat": 12.539808351933031,
+        "p_two_sided": 9.861516551980993e-35,
         "p_better_than_ewma": 1.0,
         "share_stocks_beating_ewma": 0.0
       }

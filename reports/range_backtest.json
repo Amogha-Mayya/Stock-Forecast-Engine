@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-07T10:12:07+00:00",
-  "git_commit": "21192fe9a9bd6ae5c34271b96ebf544c47bdadd3-dirty",
+  "created_utc": "2026-12-07T11:02:36+00:00",
+  "git_commit": "80116602467cb242c75e2098317decb24049f18c",
   "python": "3.12.3",
   "config": {
     "project": {
@@ -42,7 +42,8 @@
     },
     "live": {
       "forecast_deadline_ist": "09:00",
-      "job_time_ist": "19:30"
+      "job_time_ist": "19:30",
+      "foundation_models": true
     },
     "portfolio": {
       "capital_inr": 100000.0,
@@ -71,8 +72,8 @@
             0.7957959635292513,
             0.8145159170093446
           ],
-          "avg_width_pct": 4.265914542492625,
-          "interval_score_pct": 6.73666701785556,
+          "avg_width_pct": 4.265906107663888,
+          "interval_score_pct": 6.736660337800698,
           "kupiec_pooled_p": 1.336505262853374e-05,
           "share_stocks_kupiec_reject_5pct": 0.32653061224489793,
           "n": 76946,
@@ -85,8 +86,8 @@
             0.7316297970732091,
             0.7736836687099398
           ],
-          "avg_width_pct": 5.170099585508839,
-          "interval_score_pct": 9.276976504052357,
+          "avg_width_pct": 5.17010001119902,
+          "interval_score_pct": 9.276975758785518,
           "kupiec_pooled_p": 1.074344383520618e-56,
           "share_stocks_kupiec_reject_5pct": 0.6041666666666666,
           "n": 19055,
@@ -115,8 +116,8 @@
             0.7976304458281249,
             0.8150494039744605
           ],
-          "avg_width_pct": 4.344274743377294,
-          "interval_score_pct": 6.732632770802112,
+          "avg_width_pct": 4.344276641225897,
+          "interval_score_pct": 6.732628561956087,
           "kupiec_pooled_p": 2.852192280840271e-06,
           "share_stocks_kupiec_reject_5pct": 0.02040816326530612,
           "n": 76946,
@@ -129,8 +130,8 @@
             0.7592617562536227,
             0.8008362495736573
           ],
-          "avg_width_pct": 5.61210218206172,
-          "interval_score_pct": 9.27881985883302,
+          "avg_width_pct": 5.612122271170772,
+          "interval_score_pct": 9.278819818101365,
           "kupiec_pooled_p": 4.9745023415055074e-12,
           "share_stocks_kupiec_reject_5pct": 0.10416666666666667,
           "n": 19055,
@@ -159,8 +160,8 @@
             0.7935759491804162,
             0.810761125944226
           ],
-          "avg_width_pct": 4.332857166830068,
-          "interval_score_pct": 6.744118642619934,
+          "avg_width_pct": 4.332852108315475,
+          "interval_score_pct": 6.744114546196982,
           "kupiec_pooled_p": 0.0893630318887387,
           "share_stocks_kupiec_reject_5pct": 0.0,
           "n": 76946,
@@ -173,8 +174,8 @@
             0.7642931000724196,
             0.8054434176951257
           ],
-          "avg_width_pct": 5.732111803936216,
-          "interval_score_pct": 9.306828674891703,
+          "avg_width_pct": 5.7321102609586125,
+          "interval_score_pct": 9.306825221338075,
           "kupiec_pooled_p": 1.204537246456252e-07,
           "share_stocks_kupiec_reject_5pct": 0.10416666666666667,
           "n": 19055,
@@ -205,8 +206,8 @@
             0.8154695340914215,
             0.832606031460636
           ],
-          "avg_width_pct": 4.679695512130427,
-          "interval_score_pct": 6.812799521708457,
+          "avg_width_pct": 4.679695450511791,
+          "interval_score_pct": 6.8127995367002105,
           "kupiec_pooled_p": 5.747154421823158e-66,
           "share_stocks_kupiec_reject_5pct": 0.673469387755102,
           "n": 76946,
@@ -219,8 +220,8 @@
             0.7862703136191846,
             0.8322149289445187
           ],
-          "avg_width_pct": 6.20038464674956,
-          "interval_score_pct": 9.334433598197114,
+          "avg_width_pct": 6.200384724172486,
+          "interval_score_pct": 9.334433251236602,
           "kupiec_pooled_p": 0.0023547128602866662,
           "share_stocks_kupiec_reject_5pct": 0.020833333333333332,
           "n": 19055,
@@ -249,8 +250,8 @@
             0.7928575763901504,
             0.8109511702093972
           ],
-          "avg_width_pct": 4.412198820373741,
-          "interval_score_pct": 6.795063340425053,
+          "avg_width_pct": 4.412198579054065,
+          "interval_score_pct": 6.795063225755811,
           "kupiec_pooled_p": 0.14080348726700193,
           "share_stocks_kupiec_reject_5pct": 0.0,
           "n": 76946,
@@ -263,8 +264,8 @@
             0.7645200295767932,
             0.8119340989110965
           ],
-          "avg_width_pct": 5.902606829407301,
-          "interval_score_pct": 9.3514288093388,
+          "avg_width_pct": 5.902607214820777,
+          "interval_score_pct": 9.351429134792347,
           "kupiec_pooled_p": 3.0377810623077253e-05,
           "share_stocks_kupiec_reject_5pct": 0.020833333333333332,
           "n": 19055,
@@ -293,8 +294,8 @@
             0.791331659042909,
             0.8093136090291518
           ],
-          "avg_width_pct": 4.425217889038678,
-          "interval_score_pct": 6.811535033037742,
+          "avg_width_pct": 4.425217505479682,
+          "interval_score_pct": 6.811535212550613,
           "kupiec_pooled_p": 0.710309181961929,
           "share_stocks_kupiec_reject_5pct": 0.0,
           "n": 76946,
@@ -307,8 +308,8 @@
             0.7655270532253585,
             0.8121635115395002
           ],
-          "avg_width_pct": 5.976696422225685,
-          "interval_score_pct": 9.381227591840533,
+          "avg_width_pct": 5.976696932502613,
+          "interval_score_pct": 9.381228484203225,
           "kupiec_pooled_p": 8.830844989302058e-05,
           "share_stocks_kupiec_reject_5pct": 0.041666666666666664,
           "n": 19055,

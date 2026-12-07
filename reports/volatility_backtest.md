@@ -1,6 +1,6 @@
 # Volatility backtest (Phase 2)
 
-- Git commit `21192fe9a9bd6ae5c34271b96ebf544c47bdadd3-dirty`, created 2026-12-07T10:12:04+00:00 UTC
+- Git commit `80116602467cb242c75e2098317decb24049f18c`, created 2026-12-07T11:02:33+00:00 UTC
 - Universe: survivorship-biased (current NIFTY 50 constituents, not point-in-time)
 - Period: development only (final test window excluded)
 - Loss: QLIKE = ln(sigma^2) + r^2/sigma^2, averaged across stocks per day
@@ -13,7 +13,7 @@
 | model | mean QLIKE | diff vs EWMA | DM stat | p (two-sided) | p (beats EWMA) | stocks beating EWMA |
 |---|---|---|---|---|---|---|
 | gjr_garch_t | -7.0321 | -0.0234 | -3.55 | 0.0004 | 0.0002 | 84% |
-| garch_t | -7.0301 | -0.0214 | -2.70 | 0.0069 | 0.0034 | 86% |
+| garch_t | -7.0301 | -0.0214 | -2.70 | 0.0070 | 0.0035 | 86% |
 | ewma | -7.0087 | 0.0000 | – | – | – | 0% |
 | rolling20 | -6.9340 | 0.0747 | 12.54 | 0.0000 | 1.0000 | 0% |
 

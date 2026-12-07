@@ -1,6 +1,6 @@
 # 80 % ranges (Phase 3)
 
-- Git commit `21192fe9a9bd6ae5c34271b96ebf544c47bdadd3-dirty`, created 2026-12-07T10:12:07+00:00 UTC
+- Git commit `80116602467cb242c75e2098317decb24049f18c`, created 2026-12-07T11:02:36+00:00 UTC
 - Universe: survivorship-biased (current NIFTY 50 constituents, not point-in-time); development only (final test window excluded)
 - Targets 2019-02-01 to 2025-12-05; base model `gjr_garch_t` (best development QLIKE)
 - ACI gamma 0.005, window 250 past scores

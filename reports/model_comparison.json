@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-07T10:55:50+00:00",
-  "git_commit": "1d16558ae34141b9f846307550dc584bfc551b21-dirty",
+  "created_utc": "2026-12-07T11:21:39+00:00",
+  "git_commit": "80116602467cb242c75e2098317decb24049f18c",
   "python": "3.12.3",
   "config": {
     "project": {
@@ -42,7 +42,8 @@
     },
     "live": {
       "forecast_deadline_ist": "09:00",
-      "job_time_ist": "19:30"
+      "job_time_ist": "19:30",
+      "foundation_models": true
     },
     "portfolio": {
       "capital_inr": 100000.0,
@@ -67,90 +68,89 @@
   "table": [
     {
       "model": "gjr_garch_t",
-      "mean_qlike": -7.064761354288759,
-      "dm_p_beats_ewma": 0.15630347127091518,
+      "mean_qlike": -7.064764393850052,
+      "dm_p_beats_ewma": 0.15624471852895472,
       "coverage_80": 0.804394461418449,
-      "avg_width_pct": 4.26805097483921,
-      "interval_score_pct": 6.655220293519095,
-      "ms_per_forecast": 1.2240387468352882,
+      "avg_width_pct": 4.268042432983569,
+      "interval_score_pct": 6.65521143653174,
+      "ms_per_forecast": 1.2198323746968889,
       "label": ""
     },
     {
       "model": "gjr_garch_t+aci",
-      "mean_qlike": -7.064761354288759,
+      "mean_qlike": -7.064764393850052,
       "dm_p_beats_ewma": null,
       "coverage_80": 0.8015991679126309,
-      "avg_width_pct": 4.334134719156533,
-      "interval_score_pct": 6.66468351829973,
-      "ms_per_forecast": 1.2240387468352882,
+      "avg_width_pct": 4.3341299832086255,
+      "interval_score_pct": 6.664679217481909,
+      "ms_per_forecast": 1.2198323746968889,
       "label": ""
     },
     {
       "model": "garch_t",
-      "mean_qlike": -7.066886777167669,
-      "dm_p_beats_ewma": 0.12766577167817247,
+      "mean_qlike": -7.0668504047197285,
+      "dm_p_beats_ewma": 0.12826482766230515,
       "coverage_80": 0.8047845023727491,
-      "avg_width_pct": 4.268801867037963,
-      "interval_score_pct": 6.670840593480091,
-      "ms_per_forecast": 1.1970354486140664,
+      "avg_width_pct": 4.269052089847458,
+      "interval_score_pct": 6.671091140541764,
+      "ms_per_forecast": 1.0288678279791315,
       "label": ""
     },
     {
       "model": "chronos3_mini",
-      "mean_qlike": -7.070942563109275,
-      "dm_p_beats_ewma": 0.14668677596118054,
+      "mean_qlike": -7.070942672932323,
+      "dm_p_beats_ewma": 0.14668797078971077,
       "coverage_80": 0.8038093999869986,
-      "avg_width_pct": 4.252295987822829,
-      "interval_score_pct": 6.697569405057199,
-      "ms_per_forecast": 34.05159240077495,
+      "avg_width_pct": 4.252296266656558,
+      "interval_score_pct": 6.697569496823193,
+      "ms_per_forecast": 30.58522652677161,
       "label": "possibly contaminated (pretraining may include these prices)"
     },
     {
       "model": "ewma",
-      "mean_qlike": -7.051591219587067,
+      "mean_qlike": -7.0515913892606905,
       "dm_p_beats_ewma": null,
       "coverage_80": 0.8261067412078268,
-      "avg_width_pct": 4.681937885876175,
-      "interval_score_pct": 6.7320250119534615,
-      "ms_per_forecast": 0.010271271808835797,
+      "avg_width_pct": 4.681937833977224,
+      "interval_score_pct": 6.732025122475317,
+      "ms_per_forecast": 0.010078356009782167,
       "label": ""
     },
     {
       "model": "ewma+aci",
-      "mean_qlike": -7.051591219587067,
+      "mean_qlike": -7.0515913892606905,
       "dm_p_beats_ewma": null,
       "coverage_80": 0.8014041474354807,
-      "avg_width_pct": 4.427112519071659,
-      "interval_score_pct": 6.7388786306920965,
-      "ms_per_forecast": 0.010271271808835797,
+      "avg_width_pct": 4.427112104830697,
+      "interval_score_pct": 6.738878823574864,
+      "ms_per_forecast": 0.010078356009782167,
       "label": ""
     },
     {
       "model": "rolling20",
-      "mean_qlike": -6.978223156870867,
-      "dm_p_beats_ewma": 0.9999999371231568,
+      "mean_qlike": -6.978223446306404,
+      "dm_p_beats_ewma": 0.9999999371244045,
       "coverage_80": 0.8096600143015017,
-      "avg_width_pct": 4.579682582894638,
-      "interval_score_pct": 6.816201373405714,
-      "ms_per_forecast": 0.01487662006951791,
+      "avg_width_pct": 4.579682519083462,
+      "interval_score_pct": 6.816201490218552,
+      "ms_per_forecast": 0.015094796662255657,
       "label": ""
     },
     {
       "model": "timesfm2p5_200m",
-      "mean_qlike": -6.982161391750356,
-      "dm_p_beats_ewma": 0.9407464534564088,
+      "mean_qlike": -6.982161373775664,
+      "dm_p_beats_ewma": 0.9407467377304198,
       "coverage_80": 0.7821621270233374,
-      "avg_width_pct": 4.045484046933361,
-      "interval_score_pct": 6.839736368622709,
-      "ms_per_forecast": 40.561429241863735,
+      "avg_width_pct": 4.045483838439158,
+      "interval_score_pct": 6.839736262063912,
+      "ms_per_forecast": 35.10704091396994,
       "label": "possibly contaminated (pretraining may include these prices)"
     }
   ],
   "notes": [
     "Foundation-model sigma is implied from the q10-q90 spread: (q90 - q10) / 2.563.",
     "Foundation-model 80% ranges are their raw q10-q90 quantiles (no conformal step).",
-    "Classical timings are amortised over a full walk-forward on one stock, refits included.",
+    "Classical timings: amortised over a full walk-forward on one stock, refits included.",
     "Foundation timings are CPU, batched by day across stocks."
-  ],
-  "note_rerender": "DM column recomputed from saved rows after fixing the +aci rows (same sigma as base model)"
+  ]
 }

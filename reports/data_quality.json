@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-07T10:06:40+00:00",
-  "git_commit": "0982df1193cf5d8166680ac9b1e81f83ff5b3c23-dirty",
+  "created_utc": "2026-12-07T11:02:04+00:00",
+  "git_commit": "80116602467cb242c75e2098317decb24049f18c",
   "python": "3.12.3",
   "config": {
     "project": {
@@ -42,7 +42,8 @@
     },
     "live": {
       "forecast_deadline_ist": "09:00",
-      "job_time_ist": "19:30"
+      "job_time_ist": "19:30",
+      "foundation_models": true
     },
     "portfolio": {
       "capital_inr": 100000.0,
@@ -52,7 +53,7 @@
     }
   },
   "provider": "yfinance",
-  "data_end": "2026-12-04",
+  "data_end": "2026-12-07",
   "universe_label": "survivorship-biased (current NIFTY 50 constituents, not point-in-time)",
   "requested": 53,
   "stored": 53,
@@ -66,321 +67,321 @@
   },
   "tickers": {
     "ADANIENT.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 18
     },
     "ADANIPORTS.NS": {
-      "rows": 2933,
+      "rows": 2934,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 16
     },
     "APOLLOHOSP.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "ASIANPAINT.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "AXISBANK.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 15
     },
     "BSE.NS": {
-      "rows": 2419,
+      "rows": 2420,
       "first": "2017-02-03",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "BAJAJ-AUTO.NS": {
-      "rows": 2933,
+      "rows": 2934,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 16
     },
     "BAJFINANCE.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "BAJAJFINSV.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 15
     },
     "BEL.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "BHARTIARTL.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "CIPLA.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "COALINDIA.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "DRREDDY.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "EICHERMOT.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "ETERNAL.NS": {
-      "rows": 1318,
+      "rows": 1319,
       "first": "2021-07-23",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "GRASIM.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "HCLTECH.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "HDFCBANK.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "HDFCLIFE.NS": {
-      "rows": 2225,
+      "rows": 2226,
       "first": "2017-11-17",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 13
     },
     "HINDALCO.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "HINDUNILVR.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "ICICIBANK.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "ITC.NS": {
-      "rows": 2935,
+      "rows": 2936,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 12
     },
     "INFY.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "INDIGO.NS": {
-      "rows": 2722,
+      "rows": 2723,
       "first": "2015-11-10",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "JSWSTEEL.NS": {
-      "rows": 2932,
+      "rows": 2933,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 18
     },
     "JIOFIN.NS": {
-      "rows": 807,
+      "rows": 808,
       "first": "2023-08-21",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 8
     },
     "KOTAKBANK.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "LT.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "M&M.NS": {
-      "rows": 2933,
+      "rows": 2934,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 16
     },
     "MARUTI.NS": {
-      "rows": 2933,
+      "rows": 2934,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 16
     },
     "MAXHEALTH.NS": {
-      "rows": 1549,
+      "rows": 1550,
       "first": "2020-08-21",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 9
     },
     "NTPC.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "NESTLEIND.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "ONGC.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "POWERGRID.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "RELIANCE.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "SBILIFE.NS": {
-      "rows": 2256,
+      "rows": 2257,
       "first": "2017-10-03",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "SHRIRAMFIN.NS": {
-      "rows": 2929,
+      "rows": 2930,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 24
     },
     "SBIN.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 15
     },
     "SUNPHARMA.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "TCS.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "TATACONSUM.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "TMPV.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 16
     },
     "TATASTEEL.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "TECHM.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "TITAN.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "TRENT.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 15
     },
     "ULTRACEMCO.NS": {
-      "rows": 2934,
+      "rows": 2935,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "^NSEI": {
-      "rows": 2929,
+      "rows": 2930,
       "first": "2015-01-02",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 14
     },
     "^INDIAVIX": {
-      "rows": 2918,
+      "rows": 2919,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 26
     },
     "NIFTYBEES.NS": {
-      "rows": 2931,
+      "rows": 2932,
       "first": "2015-01-01",
-      "last": "2026-12-04",
+      "last": "2026-12-07",
       "issues": 18
     }
   },
