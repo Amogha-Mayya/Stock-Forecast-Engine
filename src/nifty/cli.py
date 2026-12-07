@@ -59,6 +59,15 @@ def backtest(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
     aci = rr["results"][rr["base_model"]]["adaptive_conformal"]["overall"]
     typer.echo(f"Ranges: ACI coverage {aci['coverage']:.1%} (reports/range_backtest.md)")
 
+    from nifty.evaluation.ml_backtest import run_ml_backtest
+
+    ml = run_ml_backtest(s)
+    best = max(ml["table"][1:], key=lambda r: r["oos_r2_vs_zero"])
+    typer.echo(
+        f"ML: best OOS R² vs zero {best['oos_r2_vs_zero']:+.3%} ({best['model']}) "
+        "(reports/ml_backtest.md)"
+    )
+
 
 @app.command()
 def forecast(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:

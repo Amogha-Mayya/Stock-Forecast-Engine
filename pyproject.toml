@@ -62,6 +62,7 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+filterwarnings = ["ignore:Setting the shape on a NumPy array:DeprecationWarning:hmmlearn"]
 
 [[tool.mypy.overrides]]
 module = ["yfinance.*", "exchange_calendars.*", "arch.*", "hmmlearn.*", "lightgbm.*", "sklearn.*", "cvxpy.*", "scipy.*", "chronos.*", "timesfm.*", "torch.*", "matplotlib.*"]
