@@ -12,7 +12,7 @@ def test_help_shows_disclaimer() -> None:
     assert DISCLAIMER in " ".join(result.output.split())  # help text wraps
 
 
-@pytest.mark.parametrize("command", ["backtest", "forecast", "score"])
+@pytest.mark.parametrize("command", ["forecast", "score"])
 def test_unbuilt_commands_fail_loudly(command: str) -> None:
     result = runner.invoke(app, [command])
     assert result.exit_code == 2

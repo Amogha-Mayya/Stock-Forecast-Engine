@@ -49,8 +49,20 @@ def ingest(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
 
 @app.command()
 def backtest(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
-    """Run the walk-forward backtest and write results to reports/."""
-    _not_built("backtest", 2, config)
+    """Run the walk-forward backtests (development data only); write to reports/."""
+    from nifty.evaluation.vol_backtest import run_vol_backtest
+
+    s = load_settings(config)
+    rep = run_vol_backtest(s)
+    typer.echo(
+        f"Volatility: best model {rep['stocks']['best_model']} (reports/volatility_backtest.md)"
+    )
+
+    from nifty.evaluation.range_backtest import run_range_backtest
+
+    rr = run_range_backtest(s)
+    aci = rr["results"][rr["base_model"]]["adaptive_conformal"]["overall"]
+    typer.echo(f"Ranges: ACI coverage {aci['coverage']:.1%} (reports/range_backtest.md)")
 
 
 @app.command()

@@ -1,0 +1,362 @@
+{
+  "created_utc": "2026-12-07T10:12:07+00:00",
+  "git_commit": "21192fe9a9bd6ae5c34271b96ebf544c47bdadd3-dirty",
+  "python": "3.12.3",
+  "config": {
+    "project": {
+      "start_date": "2026-12-07",
+      "random_seed": 42,
+      "timezone_market": "Asia/Kolkata",
+      "timezone_storage": "UTC"
+    },
+    "data": {
+      "history_start": "2015-01-01",
+      "index_symbol": "^NSEI",
+      "vix_symbol": "^INDIAVIX",
+      "raw_dir": "data/raw",
+      "reports_dir": "reports",
+      "max_unexplained_move": 0.25,
+      "membership_file": "config/index_membership.csv",
+      "events_file": "config/data_events.csv",
+      "benchmark_symbols": [
+        "NIFTYBEES.NS"
+      ],
+      "max_unchanged_days": 5
+    },
+    "final_test": {
+      "start": "2025-12-07",
+      "end": "2026-12-06",
+      "used": false
+    },
+    "walk_forward": {
+      "min_train_days": 756,
+      "refit_every": 21
+    },
+    "volatility": {
+      "ewma_lambda": 0.94,
+      "rolling_window": 20,
+      "return_scale": 100.0
+    },
+    "ranges": {
+      "coverage": 0.8
+    },
+    "live": {
+      "forecast_deadline_ist": "09:00",
+      "job_time_ist": "19:30"
+    },
+    "portfolio": {
+      "capital_inr": 100000.0,
+      "max_weight": 0.1,
+      "cost_per_side": 0.002,
+      "rebalance": "weekly"
+    }
+  },
+  "phase": 3,
+  "universe_label": "survivorship-biased (current NIFTY 50 constituents, not point-in-time)",
+  "period": "development only (final test window excluded)",
+  "base_model": "gjr_garch_t",
+  "target_coverage": 0.8,
+  "aci_gamma": 0.005,
+  "window": 250,
+  "high_vol_definition": "India VIX on forecast day >= 19.75 (top quartile)",
+  "first_target": "2019-02-01",
+  "last_target": "2025-12-05",
+  "results": {
+    "gjr_garch_t": {
+      "parametric": {
+        "overall": {
+          "coverage": 0.8062537363865568,
+          "daily_coverage_mean": 0.8051559402692979,
+          "daily_coverage_ci95": [
+            0.7957959635292513,
+            0.8145159170093446
+          ],
+          "avg_width_pct": 4.265914542492625,
+          "interval_score_pct": 6.73666701785556,
+          "kupiec_pooled_p": 1.336505262853374e-05,
+          "share_stocks_kupiec_reject_5pct": 0.32653061224489793,
+          "n": 76946,
+          "n_days": 1678
+        },
+        "high_vol": {
+          "coverage": 0.7527683022828654,
+          "daily_coverage_mean": 0.7526567328915744,
+          "daily_coverage_ci95": [
+            0.7316297970732091,
+            0.7736836687099398
+          ],
+          "avg_width_pct": 5.170099585508839,
+          "interval_score_pct": 9.276976504052357,
+          "kupiec_pooled_p": 1.074344383520618e-56,
+          "share_stocks_kupiec_reject_5pct": 0.6041666666666666,
+          "n": 19055,
+          "n_days": 424
+        },
+        "index": {
+          "coverage": 0.8067226890756303,
+          "daily_coverage_mean": 0.8067226890756303,
+          "daily_coverage_ci95": [
+            0.7878304611021967,
+            0.8256149170490639
+          ],
+          "avg_width_pct": 2.2889748905454965,
+          "interval_score_pct": 3.452506616417762,
+          "kupiec_pooled_p": 0.4908711234021357,
+          "share_stocks_kupiec_reject_5pct": 0.0,
+          "n": 1666,
+          "n_days": 1666
+        }
+      },
+      "rolling_conformal": {
+        "overall": {
+          "coverage": 0.8067215969641047,
+          "daily_coverage_mean": 0.8063399249012927,
+          "daily_coverage_ci95": [
+            0.7976304458281249,
+            0.8150494039744605
+          ],
+          "avg_width_pct": 4.344274743377294,
+          "interval_score_pct": 6.732632770802112,
+          "kupiec_pooled_p": 2.852192280840271e-06,
+          "share_stocks_kupiec_reject_5pct": 0.02040816326530612,
+          "n": 76946,
+          "n_days": 1678
+        },
+        "high_vol": {
+          "coverage": 0.7797428496457622,
+          "daily_coverage_mean": 0.78004900291364,
+          "daily_coverage_ci95": [
+            0.7592617562536227,
+            0.8008362495736573
+          ],
+          "avg_width_pct": 5.61210218206172,
+          "interval_score_pct": 9.27881985883302,
+          "kupiec_pooled_p": 4.9745023415055074e-12,
+          "share_stocks_kupiec_reject_5pct": 0.10416666666666667,
+          "n": 19055,
+          "n_days": 424
+        },
+        "index": {
+          "coverage": 0.8079231692677071,
+          "daily_coverage_mean": 0.8079231692677071,
+          "daily_coverage_ci95": [
+            0.7893663296171707,
+            0.8264800089182436
+          ],
+          "avg_width_pct": 2.3451136034059914,
+          "interval_score_pct": 3.460262873040231,
+          "kupiec_pooled_p": 0.4164619751457972,
+          "share_stocks_kupiec_reject_5pct": 0.0,
+          "n": 1666,
+          "n_days": 1666
+        }
+      },
+      "adaptive_conformal": {
+        "overall": {
+          "coverage": 0.8024458711304031,
+          "daily_coverage_mean": 0.8021685375623211,
+          "daily_coverage_ci95": [
+            0.7935759491804162,
+            0.810761125944226
+          ],
+          "avg_width_pct": 4.332857166830068,
+          "interval_score_pct": 6.744118642619934,
+          "kupiec_pooled_p": 0.0893630318887387,
+          "share_stocks_kupiec_reject_5pct": 0.0,
+          "n": 76946,
+          "n_days": 1678
+        },
+        "high_vol": {
+          "coverage": 0.7845184990816059,
+          "daily_coverage_mean": 0.7848682588837727,
+          "daily_coverage_ci95": [
+            0.7642931000724196,
+            0.8054434176951257
+          ],
+          "avg_width_pct": 5.732111803936216,
+          "interval_score_pct": 9.306828674891703,
+          "kupiec_pooled_p": 1.204537246456252e-07,
+          "share_stocks_kupiec_reject_5pct": 0.10416666666666667,
+          "n": 19055,
+          "n_days": 424
+        },
+        "index": {
+          "coverage": 0.8037214885954381,
+          "daily_coverage_mean": 0.8037214885954381,
+          "daily_coverage_ci95": [
+            0.78549505308145,
+            0.8219479241094263
+          ],
+          "avg_width_pct": 2.3263298426450247,
+          "interval_score_pct": 3.4650534677839824,
+          "kupiec_pooled_p": 0.7034718154909362,
+          "share_stocks_kupiec_reject_5pct": 0.0,
+          "n": 1666,
+          "n_days": 1666
+        }
+      }
+    },
+    "ewma": {
+      "parametric": {
+        "overall": {
+          "coverage": 0.8243443453850753,
+          "daily_coverage_mean": 0.8240377827760288,
+          "daily_coverage_ci95": [
+            0.8154695340914215,
+            0.832606031460636
+          ],
+          "avg_width_pct": 4.679695512130427,
+          "interval_score_pct": 6.812799521708457,
+          "kupiec_pooled_p": 5.747154421823158e-66,
+          "share_stocks_kupiec_reject_5pct": 0.673469387755102,
+          "n": 76946,
+          "n_days": 1678
+        },
+        "high_vol": {
+          "coverage": 0.808764103909735,
+          "daily_coverage_mean": 0.8092426212818516,
+          "daily_coverage_ci95": [
+            0.7862703136191846,
+            0.8322149289445187
+          ],
+          "avg_width_pct": 6.20038464674956,
+          "interval_score_pct": 9.334433598197114,
+          "kupiec_pooled_p": 0.0023547128602866662,
+          "share_stocks_kupiec_reject_5pct": 0.020833333333333332,
+          "n": 19055,
+          "n_days": 424
+        },
+        "index": {
+          "coverage": 0.8181272509003601,
+          "daily_coverage_mean": 0.8181272509003601,
+          "daily_coverage_ci95": [
+            0.7987786423331317,
+            0.8374758594675885
+          ],
+          "avg_width_pct": 2.488643982626806,
+          "interval_score_pct": 3.5646584686106646,
+          "kupiec_pooled_p": 0.061255199712865284,
+          "share_stocks_kupiec_reject_5pct": 0.0,
+          "n": 1666,
+          "n_days": 1666
+        }
+      },
+      "rolling_conformal": {
+        "overall": {
+          "coverage": 0.8021209679515504,
+          "daily_coverage_mean": 0.8019043732997738,
+          "daily_coverage_ci95": [
+            0.7928575763901504,
+            0.8109511702093972
+          ],
+          "avg_width_pct": 4.412198820373741,
+          "interval_score_pct": 6.795063340425053,
+          "kupiec_pooled_p": 0.14080348726700193,
+          "share_stocks_kupiec_reject_5pct": 0.0,
+          "n": 76946,
+          "n_days": 1678
+        },
+        "high_vol": {
+          "coverage": 0.7878247179218053,
+          "daily_coverage_mean": 0.7882270642439448,
+          "daily_coverage_ci95": [
+            0.7645200295767932,
+            0.8119340989110965
+          ],
+          "avg_width_pct": 5.902606829407301,
+          "interval_score_pct": 9.3514288093388,
+          "kupiec_pooled_p": 3.0377810623077253e-05,
+          "share_stocks_kupiec_reject_5pct": 0.020833333333333332,
+          "n": 19055,
+          "n_days": 424
+        },
+        "index": {
+          "coverage": 0.801920768307323,
+          "daily_coverage_mean": 0.801920768307323,
+          "daily_coverage_ci95": [
+            0.7815718409667843,
+            0.8222696956478616
+          ],
+          "avg_width_pct": 2.4245617989840205,
+          "interval_score_pct": 3.562409326642181,
+          "kupiec_pooled_p": 0.8444264195514821,
+          "share_stocks_kupiec_reject_5pct": 0.0,
+          "n": 1666,
+          "n_days": 1666
+        }
+      },
+      "adaptive_conformal": {
+        "overall": {
+          "coverage": 0.8005354404387492,
+          "daily_coverage_mean": 0.8003226340360304,
+          "daily_coverage_ci95": [
+            0.791331659042909,
+            0.8093136090291518
+          ],
+          "avg_width_pct": 4.425217889038678,
+          "interval_score_pct": 6.811535033037742,
+          "kupiec_pooled_p": 0.710309181961929,
+          "share_stocks_kupiec_reject_5pct": 0.0,
+          "n": 76946,
+          "n_days": 1678
+        },
+        "high_vol": {
+          "coverage": 0.7885594332196274,
+          "daily_coverage_mean": 0.7888452823824293,
+          "daily_coverage_ci95": [
+            0.7655270532253585,
+            0.8121635115395002
+          ],
+          "avg_width_pct": 5.976696422225685,
+          "interval_score_pct": 9.381227591840533,
+          "kupiec_pooled_p": 8.830844989302058e-05,
+          "share_stocks_kupiec_reject_5pct": 0.041666666666666664,
+          "n": 19055,
+          "n_days": 424
+        },
+        "index": {
+          "coverage": 0.8007202881152461,
+          "daily_coverage_mean": 0.8007202881152461,
+          "daily_coverage_ci95": [
+            0.7804773681460458,
+            0.8209632080844463
+          ],
+          "avg_width_pct": 2.4264398616699077,
+          "interval_score_pct": 3.568626708740926,
+          "kupiec_pooled_p": 0.9413823519288974,
+          "share_stocks_kupiec_reject_5pct": 0.0,
+          "n": 1666,
+          "n_days": 1666
+        }
+      }
+    }
+  },
+  "calibration": {
+    "levels": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "adaptive_conformal": [
+      0.5022093416161983,
+      0.6025914277545291,
+      0.7025966262053908,
+      0.8024458711304031,
+      0.9017232864606347,
+      0.9513035115535571
+    ],
+    "parametric_normal": [
+      0.6006420086814129,
+      0.6924726431523406,
+      0.7758427988459439,
+      0.8494658591739661,
+      0.9165648636706262,
+      0.9483793829438827
+    ]
+  },
+  "chart": "calibration.png",
+  "caveat": "Pooled Kupiec treats every stock-day as independent; stocks move together, so pooled p-values are far too small. Read the daily-coverage CI, the per-stock rejection share and the index test instead."
+}

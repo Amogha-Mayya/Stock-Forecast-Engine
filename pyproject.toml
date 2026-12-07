@@ -51,6 +51,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "DTZ"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # σ, –, × in text are intentional
 
 [tool.mypy]
 python_version = "3.12"
