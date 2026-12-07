@@ -26,6 +26,7 @@ def walk_forward_sigma(
     min_train: int,
     refit_every: int,
     sessions: pd.DatetimeIndex,
+    include_last: bool = False,
 ) -> pd.DataFrame:
     """One-step-ahead forecasts for a single return series.
 
@@ -33,6 +34,9 @@ def walk_forward_sigma(
     Returns rows: made_on, target_date, mean, sigma, z80, ret (realised r[t+1]).
     A row is kept only if its target is the very next NSE session, so a gap in the
     data never turns a 2-day move into a 1-day forecast target.
+
+    ``include_last=True`` (live use) adds the forecast made on the last day, whose
+    target is in the future: its ``ret`` is NaN and its target is the next session.
     """
     r = r.dropna()
     values = r.to_numpy(dtype=float)
@@ -57,9 +61,26 @@ def walk_forward_sigma(
                 }
             )
         )
-    if not rows:
-        return pd.DataFrame(columns=["made_on", "target_date", "mean", "sigma", "z80", "ret"])
-    out = pd.concat(rows, ignore_index=True)
+    cols = ["made_on", "target_date", "mean", "sigma", "z80", "ret"]
+    out = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(columns=cols)
     nxt = pd.Series(sessions[1:], index=sessions[:-1])
-    expected = out["made_on"].map(nxt)
-    return out[out["target_date"] == expected].reset_index(drop=True)
+    out = out[out["target_date"] == out["made_on"].map(nxt)].reset_index(drop=True)
+    if include_last and n >= min_train:
+        from nifty.data.calendar import next_session
+
+        t_last = refit_points(n + 1, min_train, refit_every)[-1]  # latest refit <= n-1
+        model = make_model()
+        model._fit(values[: t_last + 1])
+        sigma = float(model.sigma_path(values)[-1])
+        last_row = pd.DataFrame(
+            {
+                "made_on": [dates[-1]],
+                "target_date": [pd.Timestamp(next_session(dates[-1].date()))],
+                "mean": [model.mean_],
+                "sigma": [sigma],
+                "z80": [model.z80()],
+                "ret": [np.nan],
+            }
+        )
+        out = pd.concat([out, last_row], ignore_index=True)
+    return out

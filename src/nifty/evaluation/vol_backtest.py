@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import multiprocessing
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
@@ -20,6 +21,8 @@ from nifty.models.volatility import EWMA, Garch, GjrGarch, RollingStd, VolModel
 from nifty.runinfo import run_metadata, write_json
 
 BASELINE = "ewma"
+
+_MP = multiprocessing.get_context("forkserver")
 
 
 def _factories(s: Settings) -> dict[str, Callable[[], VolModel]]:
@@ -58,7 +61,7 @@ def development_returns(s: Settings, tickers: list[str]) -> pd.DataFrame:
 
 def run_vol_forecasts(s: Settings, rets: pd.DataFrame, workers: int = 8) -> pd.DataFrame:
     sessions = pd.DatetimeIndex(rets.index)
-    with ProcessPoolExecutor(max_workers=workers) as ex:
+    with ProcessPoolExecutor(max_workers=workers, mp_context=_MP) as ex:
         futures = [
             ex.submit(_one_ticker, t, rets[t], s, sessions)
             for t in rets.columns

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,8 @@ from nifty.runinfo import run_metadata, write_json
 GAMMA = 0.005
 WINDOW = 250
 CAL_LEVELS = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+
+_MP = multiprocessing.get_context("forkserver")
 
 
 def _ranges_for_ticker(g: pd.DataFrame, coverage: float) -> pd.DataFrame:
@@ -44,7 +47,7 @@ def _ranges_for_ticker(g: pd.DataFrame, coverage: float) -> pd.DataFrame:
 
 def build_ranges(fc: pd.DataFrame, models: list[str], coverage: float) -> pd.DataFrame:
     groups = [g for (_, mdl), g in fc.groupby(["ticker", "model"]) if mdl in models]
-    with ProcessPoolExecutor(max_workers=8) as ex:
+    with ProcessPoolExecutor(max_workers=8, mp_context=_MP) as ex:
         parts = list(ex.map(_ranges_for_ticker, groups, [coverage] * len(groups)))
     out = pd.concat(parts, ignore_index=True)
     return out.dropna(subset=["aci_lower", "split_lower"])

@@ -1,0 +1,47 @@
+# Daily live job: 19:30 IST (14:00 UTC) on weekdays. NSE holidays are skipped by
+# `nifty live` itself. The commit this run pushes, and the run log, are the
+# third-party timestamp for each published hash.
+name: live
+
+on:
+  schedule:
+    - cron: "0 14 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          python-version: "3.12"
+      - name: Require the private database
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "Set the DATABASE_URL repository secret (PostgreSQL). Salts and unrevealed forecasts live there, never in git."
+            exit 1
+          fi
+      - run: uv sync --locked
+      - name: Ingest, score, reveal, forecast
+        run: uv run nifty live
+      - name: Verify every published hash
+        run: uv run nifty verify
+      - name: Publish commitments and reveals
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live/
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "live: $(date -u +%Y-%m-%dT%H:%MZ) run ${{ github.run_id }}"
+          git push

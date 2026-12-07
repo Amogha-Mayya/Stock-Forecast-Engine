@@ -6,6 +6,7 @@ them, so nobody mistakes a stub for a working pipeline.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Annotated
 
@@ -24,12 +25,6 @@ app = typer.Typer(
 ConfigOption = Annotated[
     Path, typer.Option("--config", help="Path to settings.yaml", exists=True, dir_okay=False)
 ]
-
-
-def _not_built(command: str, phase: int, config: Path) -> None:
-    load_settings(config)  # still validate config so typos surface early
-    typer.echo(f"`nifty {command}` is not built yet (Phase {phase}).", err=True)
-    raise typer.Exit(code=2)
 
 
 @app.command()
@@ -67,14 +62,50 @@ def backtest(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
 
 @app.command()
 def forecast(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
-    """Record forecasts for the next NSE trading day."""
-    _not_built("forecast", 4, config)
+    """Record forecasts for the next NSE trading day and publish their hash."""
+    from datetime import UTC, datetime
+
+    from nifty.live.db import get_engine
+    from nifty.live.jobs import forecast_job
+
+    typer.echo(json.dumps(forecast_job(load_settings(config), get_engine(), datetime.now(UTC))))
 
 
 @app.command()
 def score(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
-    """Grade past forecasts against realised returns."""
-    _not_built("score", 4, config)
+    """Grade past forecasts, void late ones, reveal scored files."""
+    from datetime import UTC, datetime
+
+    from nifty.live.db import get_engine
+    from nifty.live.jobs import score_job
+
+    typer.echo(json.dumps(score_job(load_settings(config), get_engine(), datetime.now(UTC))))
+
+
+@app.command()
+def live(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
+    """Daily job (19:30 IST): skip holidays, ingest, score, then forecast."""
+    from nifty.data.provider import YFinanceProvider
+    from nifty.live.db import get_engine
+    from nifty.live.jobs import run_daily
+
+    out = run_daily(load_settings(config), get_engine(), YFinanceProvider())
+    typer.echo(json.dumps(out, default=str))
+
+
+@app.command()
+def verify() -> None:
+    """Recompute every revealed hash; fail if any mismatch or late commitment."""
+    from nifty.live.commit import verify_all
+    from nifty.live.jobs import LIVE_DIR
+
+    results = verify_all(LIVE_DIR)
+    for r in results:
+        typer.echo(f"{r.target_date}  {r.status:8s} {r.detail}")
+    bad = [r for r in results if r.status in ("mismatch", "late")]
+    typer.echo(f"{len(results)} commitments, {len(bad)} problems")
+    if bad:
+        raise typer.Exit(code=1)
 
 
 @app.command("show-config")
