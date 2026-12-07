@@ -42,31 +42,60 @@ def ingest(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
     typer.echo("Report: reports/data_quality.md")
 
 
+PARTS = ["vol", "ranges", "ml", "portfolio", "foundation"]
+
+
 @app.command()
-def backtest(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
-    """Run the walk-forward backtests (development data only); write to reports/."""
-    from nifty.evaluation.vol_backtest import run_vol_backtest
-
+def backtest(
+    config: ConfigOption = DEFAULT_CONFIG_PATH,
+    part: Annotated[
+        list[str] | None,
+        typer.Option(
+            help=f"Run only these parts: {', '.join(PARTS)}. Default: all but foundation."
+        ),
+    ] = None,
+) -> None:
+    """Walk-forward backtests on development data only; results go to reports/."""
     s = load_settings(config)
-    rep = run_vol_backtest(s)
-    typer.echo(
-        f"Volatility: best model {rep['stocks']['best_model']} (reports/volatility_backtest.md)"
-    )
+    parts = part or ["vol", "ranges", "ml", "portfolio"]
+    unknown = set(parts) - set(PARTS)
+    if unknown:
+        raise typer.BadParameter(f"unknown parts {sorted(unknown)}")
+    if "vol" in parts:
+        from nifty.evaluation.vol_backtest import run_vol_backtest
 
-    from nifty.evaluation.range_backtest import run_range_backtest
+        rep = run_vol_backtest(s)
+        typer.echo(
+            f"Volatility: best {rep['stocks']['best_model']} -> reports/volatility_backtest.md"
+        )
+    if "ranges" in parts:
+        from nifty.evaluation.range_backtest import run_range_backtest
 
-    rr = run_range_backtest(s)
-    aci = rr["results"][rr["base_model"]]["adaptive_conformal"]["overall"]
-    typer.echo(f"Ranges: ACI coverage {aci['coverage']:.1%} (reports/range_backtest.md)")
+        rr = run_range_backtest(s)
+        aci = rr["results"][rr["base_model"]]["adaptive_conformal"]["overall"]
+        typer.echo(f"Ranges: ACI coverage {aci['coverage']:.1%} -> reports/range_backtest.md")
+    if "ml" in parts:
+        from nifty.evaluation.ml_backtest import run_ml_backtest
 
-    from nifty.evaluation.ml_backtest import run_ml_backtest
+        ml = run_ml_backtest(s)
+        best = max(ml["table"][1:], key=lambda r: r["oos_r2_vs_zero"])
+        typer.echo(
+            f"ML: best OOS R² vs zero {best['oos_r2_vs_zero']:+.3%} ({best['model']}) "
+            "-> reports/ml_backtest.md"
+        )
+    if "portfolio" in parts:
+        from nifty.portfolio.run import run_portfolio_backtest
 
-    ml = run_ml_backtest(s)
-    best = max(ml["table"][1:], key=lambda r: r["oos_r2_vs_zero"])
-    typer.echo(
-        f"ML: best OOS R² vs zero {best['oos_r2_vs_zero']:+.3%} ({best['model']}) "
-        "(reports/ml_backtest.md)"
-    )
+        pf = run_portfolio_backtest(s)
+        typer.echo(
+            f"Portfolio: min-CVaR CAGR {pf['table']['min_cvar']['cagr']:.1%} "
+            "-> reports/portfolio.md"
+        )
+    if "foundation" in parts:
+        from nifty.evaluation.foundation_backtest import run_foundation_backtest
+
+        run_foundation_backtest(s)
+        typer.echo("Foundation models -> reports/model_comparison.md (possibly contaminated)")
 
 
 @app.command()

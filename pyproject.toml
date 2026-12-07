@@ -38,6 +38,11 @@ dev = [
     "ruff>=0.6",
     "types-pyyaml>=6.0",
 ]
+foundation = [
+    "chronos-forecasting>=2",
+    "timesfm[torch]>=3.0.2",
+    "torch>=2.15.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -67,3 +72,16 @@ filterwarnings = ["ignore:Setting the shape on a NumPy array:DeprecationWarning:
 [[tool.mypy.overrides]]
 module = ["yfinance.*", "exchange_calendars.*", "arch.*", "hmmlearn.*", "lightgbm.*", "sklearn.*", "cvxpy.*", "scipy.*", "chronos.*", "timesfm.*", "torch.*", "matplotlib.*"]
 ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["cvxpy", "cvxpy.*"]
+follow_imports = "skip"
+
+# CPU-only PyTorch for the optional foundation models (Phase 6).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
