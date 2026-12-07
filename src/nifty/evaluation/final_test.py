@@ -63,9 +63,11 @@ def run_final_test(s: Settings, include_foundation: bool = True) -> dict[str, An
     end = s.final_test.end
     t0 = time.time()
     lock.parent.mkdir(parents=True, exist_ok=True)
-    lock.write_text(
-        json.dumps({"started_utc": datetime.now(UTC).isoformat(), "git_commit": commit})
-    )
+    # Every attempt is logged. The lock is written only on completion, so a crash
+    # (which reveals no result) does not block a retry, but it stays on record.
+    attempt = {"started_utc": datetime.now(UTC).isoformat(), "git_commit": commit}
+    with (lock.parent / "attempts.jsonl").open("a") as fh:
+        fh.write(json.dumps(attempt) + "\n")
 
     tickers = stock_tickers(resolve(s.data.membership_file))
     rets = development_returns(s, [*tickers, s.data.index_symbol], end)
