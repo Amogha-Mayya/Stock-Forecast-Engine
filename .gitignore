@@ -1,0 +1,22 @@
+# Market data and secrets never get committed
+data/
+.env
+*.parquet
+*.sqlite
+*.db
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Web
+web/node_modules/
+web/dist/
+
+.DS_Store

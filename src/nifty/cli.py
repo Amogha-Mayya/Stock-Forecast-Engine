@@ -1,0 +1,64 @@
+"""Command-line entry point: ``uv run nifty <command>``.
+
+Commands that belong to later phases exit with code 2 and say which phase builds
+them, so nobody mistakes a stub for a working pipeline.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Annotated
+
+import typer
+
+from nifty.config import DEFAULT_CONFIG_PATH, load_settings
+
+DISCLAIMER = "Research project. Not investment advice."
+
+app = typer.Typer(
+    help=f"NIFTY 50 next-day range and volatility forecasts. {DISCLAIMER}",
+    no_args_is_help=True,
+    add_completion=False,
+)
+
+ConfigOption = Annotated[
+    Path, typer.Option("--config", help="Path to settings.yaml", exists=True, dir_okay=False)
+]
+
+
+def _not_built(command: str, phase: int, config: Path) -> None:
+    load_settings(config)  # still validate config so typos surface early
+    typer.echo(f"`nifty {command}` is not built yet (Phase {phase}).", err=True)
+    raise typer.Exit(code=2)
+
+
+@app.command()
+def ingest(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
+    """Download and validate daily prices."""
+    _not_built("ingest", 1, config)
+
+
+@app.command()
+def backtest(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
+    """Run the walk-forward backtest and write results to reports/."""
+    _not_built("backtest", 2, config)
+
+
+@app.command()
+def forecast(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
+    """Record forecasts for the next NSE trading day."""
+    _not_built("forecast", 4, config)
+
+
+@app.command()
+def score(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
+    """Grade past forecasts against realised returns."""
+    _not_built("score", 4, config)
+
+
+@app.command("show-config")
+def show_config(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
+    """Validate and print the settings."""
+    settings = load_settings(config)
+    typer.echo(settings.model_dump_json(indent=2))
+    typer.echo(f"Development data ends: {settings.development_end}")

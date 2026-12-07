@@ -1,0 +1,48 @@
+# NIFTY 50 Forecasting Engine settings.
+# Research project. Not investment advice.
+
+project:
+  start_date: 2026-12-07          # day the project started; fixes the final test window
+  random_seed: 42
+  timezone_market: Asia/Kolkata   # market logic
+  timezone_storage: UTC           # all stored timestamps
+
+data:
+  history_start: 2015-01-01
+  index_symbol: "^NSEI"
+  vix_symbol: "^INDIAVIX"
+  raw_dir: data/raw               # git-ignored
+  reports_dir: reports
+  max_unexplained_move: 0.25      # |simple return| above this is flagged
+  # Ticker list is filled in Phase 1 together with index_membership.csv.
+  tickers: []
+
+# Final test period: the 12 months before project start.
+# LOCKED. Run exactly once, in Phase 8. Nothing before then may read these dates
+# except to exclude them from development data.
+final_test:
+  start: 2025-12-07
+  end: 2026-12-06
+  used: false
+
+walk_forward:
+  min_train_days: 756             # ~3 years of NSE trading days
+  refit_every: 21                 # trading days
+
+volatility:
+  ewma_lambda: 0.94
+  rolling_window: 20
+  return_scale: 100.0             # fit GARCH on returns x 100
+
+ranges:
+  coverage: 0.80
+
+live:
+  forecast_deadline_ist: "09:00"  # forecasts recorded later are void
+  job_time_ist: "19:30"
+
+portfolio:
+  capital_inr: 100000
+  max_weight: 0.10
+  cost_per_side: 0.002            # 0.20 %
+  rebalance: weekly
