@@ -1,0 +1,10 @@
+ticker,date,action,reason
+NIFTYBEES.NS,2019-12-19,drop_row,"Yahoo bar at 1/10 scale (13.02 vs ~129 either side); data error"
+NIFTYBEES.NS,2019-12-20,drop_row,"Yahoo bar at 1/10 scale (13.03 vs ~129 either side); data error"
+TMPV.NS,2025-10-14,drop_return,"Tata Motors commercial-vehicle demerger not adjusted by Yahoo; not an economic return"
+ADANIENT.NS,2015-06-03,drop_return,"Suspected unadjusted demerger (-38.7% with no market move); unverified"
+TRENT.NS,2026-01-01,drop_return,"Suspected unadjusted corporate action (price ratio ~1.50 overnight); unverified"
+AXISBANK.NS,2020-03-23,keep,"COVID crash: NIFTY 50 fell ~13% the same day"
+BAJAJFINSV.NS,2020-03-23,keep,"COVID crash: NIFTY 50 fell ~13% the same day"
+ADANIENT.NS,2023-02-01,keep,"Market reaction to short-seller report (Jan-Feb 2023)"
+ADANIENT.NS,2023-02-02,keep,"Market reaction to short-seller report (Jan-Feb 2023)"

@@ -13,7 +13,8 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-DEFAULT_CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "settings.yaml"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "settings.yaml"
 
 
 class _Strict(BaseModel):
@@ -34,7 +35,10 @@ class DataSettings(_Strict):
     raw_dir: Path
     reports_dir: Path
     max_unexplained_move: float = Field(gt=0)
-    tickers: list[str]
+    membership_file: Path
+    events_file: Path
+    benchmark_symbols: list[str]
+    max_unchanged_days: int = Field(gt=1)
 
 
 class FinalTestSettings(_Strict):
@@ -95,6 +99,11 @@ class Settings(_Strict):
     def development_end(self) -> date:
         """Last calendar day any development/backtest run may use."""
         return self.final_test.start - timedelta(days=1)
+
+
+def resolve(path: Path) -> Path:
+    """Resolve a config-relative path against the project root."""
+    return path if path.is_absolute() else PROJECT_ROOT / path
 
 
 def load_settings(path: Path = DEFAULT_CONFIG_PATH) -> Settings:

@@ -14,8 +14,10 @@ data:
   raw_dir: data/raw               # git-ignored
   reports_dir: reports
   max_unexplained_move: 0.25      # |simple return| above this is flagged
-  # Ticker list is filled in Phase 1 together with index_membership.csv.
-  tickers: []
+  membership_file: config/index_membership.csv   # symbols; Yahoo ticker = symbol + ".NS"
+  events_file: config/data_events.csv            # reviewed bad rows / event days
+  benchmark_symbols: ["NIFTYBEES.NS"]             # dividend-adjusted ETF benchmark (Phase 7)
+  max_unchanged_days: 5           # flag runs of identical closes (stale data)
 
 # Final test period: the 12 months before project start.
 # LOCKED. Run exactly once, in Phase 8. Nothing before then may read these dates

@@ -60,3 +60,7 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers"
+
+[[tool.mypy.overrides]]
+module = ["yfinance.*", "exchange_calendars.*", "arch.*", "hmmlearn.*", "lightgbm.*", "sklearn.*", "cvxpy.*", "scipy.*", "chronos.*", "timesfm.*", "torch.*", "matplotlib.*"]
+ignore_missing_imports = true

@@ -34,8 +34,17 @@ def _not_built(command: str, phase: int, config: Path) -> None:
 
 @app.command()
 def ingest(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
-    """Download and validate daily prices."""
-    _not_built("ingest", 1, config)
+    """Download and validate daily prices (safe to rerun)."""
+    from nifty.data.ingest import run_ingest
+    from nifty.data.provider import YFinanceProvider
+
+    report = run_ingest(load_settings(config), YFinanceProvider())
+    typer.echo(
+        f"Stored {report['stored']}/{report['requested']} tickers through {report['data_end']}."
+    )
+    typer.echo(f"Missing symbols: {', '.join(report['missing_symbols']) or 'none'}")
+    typer.echo(f"Issues: {report['issue_counts'] or 'none'}")
+    typer.echo("Report: reports/data_quality.md")
 
 
 @app.command()
