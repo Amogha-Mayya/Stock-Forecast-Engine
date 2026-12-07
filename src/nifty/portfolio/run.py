@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -48,13 +49,16 @@ def scenarios(scen_returns: pd.DataFrame, t: pd.Timestamp, names: list[str]) -> 
     return scen_returns.loc[:t, names].tail(LOOKBACK).dropna().to_numpy()
 
 
-def run_portfolio_backtest(s: Settings) -> dict[str, Any]:
+def simulate_strategies(
+    s: Settings, end: date
+) -> tuple[dict[str, Any], pd.DataFrame, pd.Timestamp]:
+    """All three strategies from the first common invested day through ``end``."""
     p = s.portfolio
     raw = resolve(s.data.raw_dir)
     tickers = stock_tickers(resolve(s.data.membership_file))
     bench = s.data.benchmark_symbols[0]
-    prices = load_panel(raw, tickers, s.data.history_start, s.development_end)
-    bench_px = load_panel(raw, [bench], s.data.history_start, s.development_end)[bench]
+    prices = load_panel(raw, tickers, s.data.history_start, end)
+    bench_px = load_panel(raw, [bench], s.data.history_start, end)[bench]
     pnl_returns = simple_returns_marked(prices)
     scen = prices / prices.shift(1) - 1  # NaN across gaps: scenarios never see filled prices
     signals = weekly_signal_days(pd.DatetimeIndex(prices.index))
@@ -81,7 +85,14 @@ def run_portfolio_backtest(s: Settings) -> dict[str, Any]:
     bench_r = simple_returns_marked(bench_px.to_frame())[bench].loc[first:]
     sims = {k: _rebase(v, first, p.capital_inr) for k, v in sims.items()}
     sims["niftybees"] = buy_and_hold(bench_r, p.capital_inr, p.cost_per_side)
+    return sims, pnl_returns, first
 
+
+def run_portfolio_backtest(s: Settings) -> dict[str, Any]:
+    p = s.portfolio
+    raw = resolve(s.data.raw_dir)
+    bench = s.data.benchmark_symbols[0]
+    sims, pnl_returns, first = simulate_strategies(s, s.development_end)
     table = {k: metrics(v, p.capital_inr) for k, v in sims.items()}
     daily = pd.DataFrame({k: v.daily_return for k, v in sims.items()}).dropna()
     mc = monte_carlo_summary(daily, seed=s.project.random_seed)
@@ -96,6 +107,9 @@ def run_portfolio_backtest(s: Settings) -> dict[str, Any]:
         "latest_weights_date": str(sims["min_cvar"].weights.index[-1].date()),
     }
     reports = resolve(s.data.reports_dir)
+    bt = raw.parent / "backtest"
+    bt.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame({k: v.nav for k, v in sims.items()}).to_parquet(bt / "portfolio_nav.parquet")
     chart = _chart(sims, reports / "portfolio.png")
     rep = run_metadata(
         s,

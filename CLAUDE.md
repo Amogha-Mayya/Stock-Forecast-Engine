@@ -164,3 +164,15 @@ Add one line per important choice: date, decision, reason.
 - 2026-12-07: Dependencies added per phase, not all up front, to keep installs and CI fast.
 - 2026-12-07: CLI commands for unbuilt phases exit with code 2 and say "not built yet", so a stub can never be mistaken for a result.
 - 2026-12-07: mypy runs in strict mode; ruff also checks formatting in CI.
+- 2026-12-07: Trading calendar = exchange-calendars XBOM (BSE), which shares NSE's holiday list; off-calendar bars (Muhurat sessions, Yahoo holiday fillers) are dropped and reported.
+- 2026-12-07: Zero-volume bars with an unchanged close are treated as Yahoo fillers and dropped (they would be fake 0% returns). Index tickers are exempt (no reliable volume).
+- 2026-12-07: Reviewed bad bars and event days live in config/data_events.csv (drop_row / drop_return / keep, with reasons). Only deletions; nothing is ever filled.
+- 2026-12-07: Universe = current NIFTY 50 list from NSE (2026-12-07); start dates not sourced, so all results are labelled survivorship-biased.
+- 2026-12-07: QLIKE = ln(sigma^2) + r^2/sigma^2 (Patton's robust form); averaged across stocks per day before Diebold-Mariano (Newey-West + HLN).
+- 2026-12-07: Range base model = best development QLIKE (GJR-GARCH-t); ACI gamma 0.005, window 250, fixed before evaluation.
+- 2026-12-07: HMM: 3 states chosen by BIC on the first training window; refit every 63 sessions; features = index return and log 10-day vol.
+- 2026-12-07: LightGBM hyperparameters fixed in advance, not tuned; quarterly refits; training rows need a target known by the refit date.
+- 2026-12-07: Foundation models: amazon/chronos-3-mini and google/timesfm-2.5-200m-pytorch (timesfm 3.0 needs a separate package not on PyPI); CPU, zero-shot, 512-day context; evaluated on every 5th development day for cost.
+- 2026-12-07: Portfolio: min-CVaR(95%) on 252 days + 10 x Ledoit-Wolf variance ridge; stocks need >= 95% valid days (a 100% rule froze rebalancing for a year after market-wide data holes).
+- 2026-12-07: Dashboard JSON (forecast ranges + realised daily log returns for the last 250 dev days, weekly portfolio values) is committed under reports/dashboard; no raw OHLCV is committed.
+- 2026-12-07: Live job runs on GitHub Actions (19:30 IST) with a private PostgreSQL (DATABASE_URL secret) holding forecasts and salts; only hashes and post-scoring reveals are committed.

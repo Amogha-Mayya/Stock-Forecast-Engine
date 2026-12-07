@@ -5,6 +5,7 @@ from __future__ import annotations
 import multiprocessing
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
+from datetime import date
 from functools import partial
 from typing import Any
 
@@ -47,14 +48,15 @@ def _one_ticker(ticker: str, r: pd.Series, s: Settings, sessions: pd.DatetimeInd
     return pd.concat(frames, ignore_index=True)
 
 
-def development_returns(s: Settings, tickers: list[str]) -> pd.DataFrame:
+def development_returns(s: Settings, tickers: list[str], end: date | None = None) -> pd.DataFrame:
     """Session log returns from history_start to the end of development data. The
-    final test window is excluded here, at the source."""
+    final test window is excluded here, at the source; only the one-off final test
+    passes a later ``end``."""
     return returns_panel(
         resolve(s.data.raw_dir),
         tickers,
         s.data.history_start,
-        s.development_end,
+        end or s.development_end,
         load_events(resolve(s.data.events_file)),
     )
 

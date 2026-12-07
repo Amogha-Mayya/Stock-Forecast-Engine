@@ -27,7 +27,8 @@ def _settings(tmp_path: Path) -> Settings:
     data = base.data.model_copy(
         update={"raw_dir": tmp_path / "raw", "reports_dir": tmp_path / "reports"}
     )
-    return base.model_copy(update={"data": data})
+    live = base.live.model_copy(update={"foundation_models": False})  # no downloads in tests
+    return base.model_copy(update={"data": data, "live": live})
 
 
 @pytest.fixture

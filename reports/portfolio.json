@@ -1,6 +1,6 @@
 {
-  "created_utc": "2026-12-07T10:38:35+00:00",
-  "git_commit": "d305a08f17c78ea5f505d61f0ff8bcccf2407e97-dirty",
+  "created_utc": "2026-12-07T10:51:46+00:00",
+  "git_commit": "1d16558ae34141b9f846307550dc584bfc551b21-dirty",
   "python": "3.12.3",
   "config": {
     "project": {
@@ -42,7 +42,8 @@
     },
     "live": {
       "forecast_deadline_ist": "09:00",
-      "job_time_ist": "19:30"
+      "job_time_ist": "19:30",
+      "foundation_models": true
     },
     "portfolio": {
       "capital_inr": 100000.0,

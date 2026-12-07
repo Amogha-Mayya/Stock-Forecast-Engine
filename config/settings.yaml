@@ -42,6 +42,7 @@ ranges:
 live:
   forecast_deadline_ist: "09:00"  # forecasts recorded later are void
   job_time_ist: "19:30"
+  foundation_models: true         # add Chronos/TimesFM versions when installed
 
 portfolio:
   capital_inr: 100000

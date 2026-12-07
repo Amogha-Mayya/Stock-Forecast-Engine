@@ -147,7 +147,8 @@ def run_foundation_backtest(s: Settings) -> dict[str, Any]:
             {
                 "model": str(m),
                 "mean_qlike": float(daily[m].mean()),
-                "dm_p_beats_ewma": None if m == "ewma" else dm.p_model_better,
+                # +aci rows share their base model's sigma, so their QLIKE is identical
+                "dm_p_beats_ewma": None if m == "ewma" or "+aci" in str(m) else dm.p_model_better,
                 "coverage_80": float(g["hit"].mean()),
                 "avg_width_pct": float(g["width"].mean()),
                 "interval_score_pct": float(g["iscore"].mean()),

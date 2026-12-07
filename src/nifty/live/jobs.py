@@ -94,6 +94,44 @@ def _forecast_symbol(
     )
 
 
+FOUNDATION_VERSIONS = {
+    "chronos3_mini@v1": "chronos3_mini",
+    "timesfm2p5_200m@v1": "timesfm2p5_200m",
+}
+
+
+def foundation_available() -> bool:
+    import importlib.util
+
+    return all(importlib.util.find_spec(m) for m in ("torch", "chronos", "timesfm"))
+
+
+def foundation_rows(rets: pd.DataFrame, made_on: date) -> list[tuple[str, Forecast]]:
+    """Zero-shot forecasts as separate model versions. Raw q10-q90 ranges, no conformal
+    step. Skipped (with a log line) when the optional dependencies are missing."""
+    if not foundation_available():
+        log.warning("foundation models not installed; skipping (uv sync --group foundation)")
+        return []
+    from nifty.models.foundation import CONTEXT, QUANTILE_FNS, to_forecast
+
+    target = calendar.next_session(made_on)
+    tickers, ctx = [], []
+    for t in rets.columns:
+        r = rets[t].dropna()
+        if len(r) >= CONTEXT and r.index[-1].date() == made_on:
+            tickers.append(t)
+            ctx.append(r.to_numpy(float))
+    out: list[tuple[str, Forecast]] = []
+    if not ctx:
+        return out
+    for version, name in FOUNDATION_VERSIONS.items():
+        q = QUANTILE_FNS[name](ctx)
+        out += [
+            (version, to_forecast(t, made_on, target, qi)) for t, qi in zip(tickers, q, strict=True)
+        ]
+    return out
+
+
 def _live_returns(s: Settings, end: date) -> pd.DataFrame:
     tickers = stock_tickers(resolve(s.data.membership_file))
     return returns_panel(
@@ -138,6 +176,8 @@ def forecast_job(
                 for t in rets.columns
             ]
             rows += [(version, f) for fut in futs if (f := fut.result()) is not None]
+    if s.live.foundation_models:
+        rows += foundation_rows(rets, made_on)
     if not rows:
         return {"target_date": str(target), "recorded": 0, "note": "no forecastable symbols"}
 
@@ -169,7 +209,9 @@ def forecast_job(
                 created_at_utc=now_naive,
             )
         )
-    commit.write_commitment(live_dir, target, digest, now_utc, len(rows), list(model_versions(s)))
+    commit.write_commitment(
+        live_dir, target, digest, now_utc, len(rows), sorted({v for v, _ in rows})
+    )
     return {
         "made_on": str(made_on),
         "target_date": str(target),

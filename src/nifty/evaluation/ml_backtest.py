@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import multiprocessing
 from concurrent.futures import ProcessPoolExecutor
+from datetime import date
 from typing import Any
 
 import numpy as np
@@ -35,15 +36,14 @@ ABLATION: list[tuple[str, list[str]]] = [
 ]
 
 
-def build_inputs(s: Settings) -> tuple[pd.DataFrame, dict[str, Any]]:
+def build_inputs(s: Settings, end: date | None = None) -> tuple[pd.DataFrame, dict[str, Any]]:
+    end = end or s.development_end
     tickers = stock_tickers(resolve(s.data.membership_file))
-    rets = development_returns(s, [*tickers, s.data.index_symbol])
+    rets = development_returns(s, [*tickers, s.data.index_symbol], end)
     index_ret = rets.pop(s.data.index_symbol)
     raw = resolve(s.data.raw_dir)
-    volume = load_panel(raw, list(rets.columns), s.data.history_start, s.development_end, "volume")
-    vix = load_panel(raw, [s.data.vix_symbol], s.data.history_start, s.development_end)[
-        s.data.vix_symbol
-    ]
+    volume = load_panel(raw, list(rets.columns), s.data.history_start, end, "volume")
+    vix = load_panel(raw, [s.data.vix_symbol], s.data.history_start, end)[s.data.vix_symbol]
     obs = hmm_observations(index_ret)
     min_train = s.walk_forward.min_train_days
     k = choose_n_states(obs.to_numpy()[:min_train], s.project.random_seed)

@@ -53,7 +53,7 @@ def diebold_mariano(loss_model: np.ndarray, loss_base: np.ndarray, h: int = 1) -
     d = np.asarray(loss_model, float) - np.asarray(loss_base, float)
     n = len(d)
     lrv = newey_west_variance(d)
-    if lrv <= 0:  # identical forecasts: no evidence either way
+    if lrv <= 0 or np.allclose(d, 0, atol=1e-12):  # identical forecasts: no evidence
         return DMResult(float(d.mean()), 0.0, 1.0, 0.5, n)
     dm = d.mean() / math.sqrt(lrv / n)
     hln = math.sqrt((n + 1 - 2 * h + h * (h - 1) / n) / n)

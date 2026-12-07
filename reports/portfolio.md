@@ -2,7 +2,7 @@
 
 Virtual Rs 1,00,000. Paper money only. Research project. Not investment advice.
 
-- Git commit `d305a08f17c78ea5f505d61f0ff8bcccf2407e97-dirty`, created 2026-12-07T10:38:35+00:00 UTC
+- Git commit `1d16558ae34141b9f846307550dc584bfc551b21-dirty`, created 2026-12-07T10:51:46+00:00 UTC
 - Universe: survivorship-biased (current NIFTY 50 constituents, not point-in-time); development only (final test window excluded)
 - 2016-01-18 to 2025-12-05; all figures after costs
 - capital_inr: 100000.0

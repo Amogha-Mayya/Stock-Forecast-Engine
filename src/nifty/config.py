@@ -65,6 +65,7 @@ class RangeSettings(_Strict):
 class LiveSettings(_Strict):
     forecast_deadline_ist: str
     job_time_ist: str
+    foundation_models: bool
 
 
 class PortfolioSettings(_Strict):

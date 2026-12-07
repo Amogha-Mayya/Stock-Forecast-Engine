@@ -146,6 +146,41 @@ def verify() -> None:
         raise typer.Exit(code=1)
 
 
+@app.command("final-test")
+def final_test(
+    config: ConfigOption = DEFAULT_CONFIG_PATH,
+    confirm: Annotated[bool, typer.Option("--i-understand-this-runs-once")] = False,
+) -> None:
+    """Run the held-out final test. Allowed exactly once; refuses afterwards."""
+    from nifty.evaluation.final_test import FinalTestLockedError, run_final_test
+
+    if not confirm:
+        typer.echo("The final test can run only once. Re-run with --i-understand-this-runs-once.")
+        raise typer.Exit(code=2)
+    try:
+        rep = run_final_test(load_settings(config))
+    except FinalTestLockedError as e:
+        typer.echo(str(e), err=True)
+        raise typer.Exit(code=1) from e
+    typer.echo(f"Final test done: coverage {rep['ranges']['coverage']:.1%} -> reports/final_test/")
+
+
+@app.command("export-dashboard")
+def export_dashboard_cmd(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
+    """Write the dashboard JSON (reports/dashboard/) from saved runs."""
+    from nifty.api.export import export_dashboard
+
+    typer.echo(f"Exported to {export_dashboard(load_settings(config))}")
+
+
+@app.command()
+def serve(port: int = 8000) -> None:
+    """Serve the API and the built dashboard on http://localhost:<port>."""
+    import uvicorn
+
+    uvicorn.run("nifty.api.app:app", host="0.0.0.0", port=port)
+
+
 @app.command("show-config")
 def show_config(config: ConfigOption = DEFAULT_CONFIG_PATH) -> None:
     """Validate and print the settings."""

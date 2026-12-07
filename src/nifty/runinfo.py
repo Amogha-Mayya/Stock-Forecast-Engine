@@ -22,7 +22,17 @@ def git_commit() -> str:
             check=True,
         )
         dirty = subprocess.run(
-            ["git", "status", "--porcelain", "--untracked-files=no"],
+            # outputs (reports/, live/) do not make the code dirty
+            [
+                "git",
+                "status",
+                "--porcelain",
+                "--untracked-files=no",
+                "--",
+                ".",
+                ":!reports",
+                ":!live",
+            ],
             cwd=PROJECT_ROOT,
             capture_output=True,
             text=True,
