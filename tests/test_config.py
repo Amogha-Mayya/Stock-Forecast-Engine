@@ -17,7 +17,7 @@ def test_repo_config_loads() -> None:
     s = load_settings()
     assert s.volatility.ewma_lambda == 0.94
     assert s.walk_forward.min_train_days >= 756
-    assert s.final_test.used is False
+    assert s.final_test.used is True  # final test has been run (reports/final_test/LOCK.json)
 
 
 def test_development_data_stops_before_final_test() -> None:

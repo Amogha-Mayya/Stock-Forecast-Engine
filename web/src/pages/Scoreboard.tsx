@@ -89,7 +89,7 @@ export default function Scoreboard() {
           <p className="sub">The held-out 12 months before the project started, run a single time after development ended.</p>
           <div className="tiles">
             <div className="tile"><div className="label">80% range coverage</div><div className="value">{pct(ft.ranges.coverage)}</div><div className="note">{ft.ranges.n} forecasts</div></div>
-            <div className="tile"><div className="label">{ft.volatility.best_model} vs EWMA (QLIKE)</div><div className="value">p = {num(ft.volatility.best_p_beats_ewma, 3)}</div><div className="note">one-sided Diebold-Mariano</div></div>
+            <div className="tile"><div className="label">{ft.volatility.frozen_choice} vs EWMA (QLIKE)</div><div className="value">p = {num(ft.volatility.best_p_beats_ewma, 3)}</div><div className="note">one-sided Diebold-Mariano</div></div>
           </div>
         </>
       )}

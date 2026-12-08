@@ -25,7 +25,7 @@ data:
 final_test:
   start: 2025-12-07
   end: 2026-12-06
-  used: false
+  used: true                      # run once on 2026-12-08 at commit 80788d4; see reports/final_test/
 
 walk_forward:
   min_train_days: 756             # ~3 years of NSE trading days

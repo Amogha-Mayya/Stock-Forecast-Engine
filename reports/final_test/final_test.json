@@ -1,0 +1,315 @@
+{
+  "created_utc": "2026-12-08T08:47:06+00:00",
+  "git_commit": "80788d4fb2a6607e2d5d15e153d781270761e0c7",
+  "python": "3.12.3",
+  "config": {
+    "project": {
+      "start_date": "2026-12-07",
+      "random_seed": 42,
+      "timezone_market": "Asia/Kolkata",
+      "timezone_storage": "UTC"
+    },
+    "data": {
+      "history_start": "2015-01-01",
+      "index_symbol": "^NSEI",
+      "vix_symbol": "^INDIAVIX",
+      "raw_dir": "data/raw",
+      "reports_dir": "reports",
+      "max_unexplained_move": 0.25,
+      "membership_file": "config/index_membership.csv",
+      "events_file": "config/data_events.csv",
+      "benchmark_symbols": [
+        "NIFTYBEES.NS"
+      ],
+      "max_unchanged_days": 5
+    },
+    "final_test": {
+      "start": "2025-12-07",
+      "end": "2026-12-06",
+      "used": false
+    },
+    "walk_forward": {
+      "min_train_days": 756,
+      "refit_every": 21
+    },
+    "volatility": {
+      "ewma_lambda": 0.94,
+      "rolling_window": 20,
+      "return_scale": 100.0
+    },
+    "ranges": {
+      "coverage": 0.8
+    },
+    "live": {
+      "forecast_deadline_ist": "09:00",
+      "job_time_ist": "19:30",
+      "foundation_models": true
+    },
+    "portfolio": {
+      "capital_inr": 100000.0,
+      "max_weight": 0.1,
+      "cost_per_side": 0.002,
+      "rebalance": "weekly"
+    }
+  },
+  "phase": 8,
+  "kind": "final test (run once)",
+  "window": {
+    "start": "2025-12-07",
+    "end": "2026-12-06"
+  },
+  "universe_label": "survivorship-biased (current NIFTY 50 constituents, not point-in-time)",
+  "volatility": {
+    "frozen_choice": "gjr_garch_t",
+    "best_model": "gjr_garch_t",
+    "best_p_beats_ewma": 0.01260734116660798,
+    "n_days": 244,
+    "n_stocks": 50,
+    "n_forecasts_per_model": 12001,
+    "first_target": "2025-12-08",
+    "last_target": "2026-12-04",
+    "table": [
+      {
+        "model": "gjr_garch_t",
+        "mean_qlike": -7.170107874459998,
+        "diff_vs_ewma": -0.06105853062844659,
+        "dm_stat": -2.2520167990602915,
+        "p_two_sided": 0.02521468233321596,
+        "p_better_than_ewma": 0.01260734116660798,
+        "share_stocks_beating_ewma": 0.96
+      },
+      {
+        "model": "garch_t",
+        "mean_qlike": -7.167066177124796,
+        "diff_vs_ewma": -0.0580168332932438,
+        "dm_stat": -2.1511249829987737,
+        "p_two_sided": 0.032452639539496494,
+        "p_better_than_ewma": 0.016226319769748247,
+        "share_stocks_beating_ewma": 0.92
+      },
+      {
+        "model": "ewma",
+        "mean_qlike": -7.109049343831551,
+        "diff_vs_ewma": 0.0,
+        "dm_stat": null,
+        "p_two_sided": null,
+        "p_better_than_ewma": null,
+        "share_stocks_beating_ewma": 0.0
+      },
+      {
+        "model": "rolling20",
+        "mean_qlike": -7.036367952103683,
+        "diff_vs_ewma": 0.07268139172786908,
+        "dm_stat": 5.112659642455692,
+        "p_two_sided": 6.438989281515539e-07,
+        "p_better_than_ewma": 0.9999996780505359,
+        "share_stocks_beating_ewma": 0.02
+      }
+    ]
+  },
+  "ranges": {
+    "base_model": "gjr_garch_t",
+    "coverage": 0.7746361050694328,
+    "n": 11954,
+    "high_vol_threshold_vix": 19.75,
+    "methods": {
+      "parametric": {
+        "overall": {
+          "coverage": 0.800819809268864,
+          "daily_coverage_mean": 0.800832218133155,
+          "daily_coverage_ci95": [
+            0.779541301827692,
+            0.822123134438618
+          ],
+          "avg_width_pct": 3.930011571483025,
+          "interval_score_pct": 6.12024960065733,
+          "kupiec_pooled_p": 0.8226029867752525,
+          "share_stocks_kupiec_reject_5pct": 0.12244897959183673,
+          "n": 11954,
+          "n_days": 244
+        },
+        "high_vol": {
+          "coverage": 0.6977648202137998,
+          "daily_coverage_mean": 0.6977648202137999,
+          "daily_coverage_ci95": [
+            0.6372935656877661,
+            0.7582360747398338
+          ],
+          "avg_width_pct": 4.702313541342779,
+          "interval_score_pct": 8.323865731766032,
+          "kupiec_pooled_p": 7.460741748681419e-15,
+          "share_stocks_kupiec_reject_5pct": 0.1836734693877551,
+          "n": 1029,
+          "n_days": 21
+        }
+      },
+      "rolling_conformal": {
+        "overall": {
+          "coverage": 0.7722937928726786,
+          "daily_coverage_mean": 0.7723040035686405,
+          "daily_coverage_ci95": [
+            0.750727265728649,
+            0.793880741408632
+          ],
+          "avg_width_pct": 3.6749112970034177,
+          "interval_score_pct": 6.132123069581968,
+          "kupiec_pooled_p": 9.329198797998866e-14,
+          "share_stocks_kupiec_reject_5pct": 0.14285714285714285,
+          "n": 11954,
+          "n_days": 244
+        },
+        "high_vol": {
+          "coverage": 0.6686103012633625,
+          "daily_coverage_mean": 0.6686103012633625,
+          "daily_coverage_ci95": [
+            0.6092731284563164,
+            0.7279474740704086
+          ],
+          "avg_width_pct": 4.344772773090589,
+          "interval_score_pct": 8.501507847583103,
+          "kupiec_pooled_p": 5.315041955624502e-23,
+          "share_stocks_kupiec_reject_5pct": 0.24489795918367346,
+          "n": 1029,
+          "n_days": 21
+        }
+      },
+      "adaptive_conformal": {
+        "overall": {
+          "coverage": 0.7746361050694328,
+          "daily_coverage_mean": 0.7746406964425113,
+          "daily_coverage_ci95": [
+            0.7533529528697761,
+            0.7959284400152465
+          ],
+          "avg_width_pct": 3.734288986112857,
+          "interval_score_pct": 6.147669164232234,
+          "kupiec_pooled_p": 8.538052793411102e-12,
+          "share_stocks_kupiec_reject_5pct": 0.04081632653061224,
+          "n": 11954,
+          "n_days": 244
+        },
+        "high_vol": {
+          "coverage": 0.6686103012633625,
+          "daily_coverage_mean": 0.6686103012633624,
+          "daily_coverage_ci95": [
+            0.6106716083294208,
+            0.726548994197304
+          ],
+          "avg_width_pct": 4.433155071966503,
+          "interval_score_pct": 8.444007591696918,
+          "kupiec_pooled_p": 5.315041955624502e-23,
+          "share_stocks_kupiec_reject_5pct": 0.1836734693877551,
+          "n": 1029,
+          "n_days": 21
+        }
+      }
+    }
+  },
+  "ml": {
+    "features": [
+      "ret_1",
+      "ret_5",
+      "ret_20",
+      "vol_20",
+      "volume_chg",
+      "log_vix",
+      "vix_chg_5",
+      "rel_1",
+      "rel_5",
+      "p0",
+      "p1",
+      "p2"
+    ],
+    "oos_r2_vs_zero": 0.004284684847587816,
+    "dm_vs_zero_stat": -0.36381004349119733,
+    "dm_p_better_than_zero": 0.3581600724411021,
+    "rank_ic_mean": 0.023253887715263998,
+    "rank_ic_ci95": [
+      0.00026637373789484275,
+      0.046241401692633154
+    ],
+    "direction_acc": 0.5294269291542874,
+    "direction_ci95": [
+      0.5021213615665483,
+      0.5567324967420264
+    ],
+    "share_predicted_up": 0.5357825617155682,
+    "suspected_leak": false,
+    "n_days": 241,
+    "n_rows": 12031
+  },
+  "portfolio": {
+    "min_cvar": {
+      "final_value_inr": 97278.93493470318,
+      "cagr": -0.02809015566853046,
+      "volatility": 0.11921603959402781,
+      "sharpe_rf0": -0.17952869461261212,
+      "max_drawdown": -0.13347534113833337,
+      "cvar95_daily": 0.01716900910652332,
+      "turnover_per_year": 5.273454804064499,
+      "costs_paid_inr": 7498.3675663546965,
+      "years": 0.9682539682539683
+    },
+    "equal_weight": {
+      "final_value_inr": 103058.0694214915,
+      "cagr": 0.031599019575577314,
+      "volatility": 0.14716691538426435,
+      "sharpe_rf0": 0.28473282071863876,
+      "max_drawdown": -0.12497069537949701,
+      "cvar95_daily": 0.020678191649533766,
+      "turnover_per_year": 0.6117307014586212,
+      "costs_paid_inr": 1969.984436289396,
+      "years": 0.9682539682539683
+    },
+    "niftybees": {
+      "final_value_inr": 99300.69684945543,
+      "cagr": -0.007221481389019679,
+      "volatility": 0.13968992167365826,
+      "sharpe_rf0": 0.0176067096894667,
+      "max_drawdown": -0.14824394945784158,
+      "cvar95_daily": 0.018985879954918714,
+      "turnover_per_year": 0.0,
+      "costs_paid_inr": 0.0,
+      "years": 0.9682539682539683
+    }
+  },
+  "foundation": {
+    "label": "possibly contaminated (pretraining may include these prices)",
+    "n_days": 244,
+    "models": {
+      "chronos3_mini": {
+        "mean_qlike": -7.120250753145914,
+        "dm_p_beats_ewma": 0.33552004499790583,
+        "coverage_80": 0.7825181234897092,
+        "avg_width_pct": 3.7423843363933678,
+        "interval_score_pct": 6.128247262982287,
+        "ms_per_forecast": 34.84022700755641
+      },
+      "ewma": {
+        "mean_qlike": -7.109049343831551,
+        "dm_p_beats_ewma": null,
+        "coverage_80": 0.8076826931089076,
+        "avg_width_pct": 4.152215700929503,
+        "interval_score_pct": 6.179776990636138,
+        "ms_per_forecast": null
+      },
+      "gjr_garch_t": {
+        "mean_qlike": -7.170107874459998,
+        "dm_p_beats_ewma": 0.01260734116660798,
+        "coverage_80": 0.8006832763936339,
+        "avg_width_pct": 3.929902550380493,
+        "interval_score_pct": 6.119379929513579,
+        "ms_per_forecast": null
+      },
+      "timesfm2p5_200m": {
+        "mean_qlike": -7.004236186069653,
+        "dm_p_beats_ewma": 0.9975776067488996,
+        "coverage_80": 0.7411882343138072,
+        "avg_width_pct": 3.439938934452682,
+        "interval_score_pct": 6.2695834595879525,
+        "ms_per_forecast": 36.25227750208925
+      }
+    }
+  },
+  "runtime_seconds": 969
+}

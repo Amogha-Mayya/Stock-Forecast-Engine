@@ -100,16 +100,17 @@ uv run nifty score       # grade past forecasts
 ### [ ] Phase 0: Setup
 Project skeleton, config, CLI, CI.
 **Done when:** tests, lint and type checks pass locally and in CI.
+Status 2026-12-08: passes locally (ruff, mypy strict, 67 tests, web build); CI unverified until pushed.
 
-### [ ] Phase 1: Data
+### [x] Phase 1: Data
 Daily adjusted OHLCV from 2015 for NIFTY 50 stocks (`.NS` tickers), the index (`^NSEI`) and India VIX (`^INDIAVIX`). Checks for duplicates, gaps, non-positive prices and unexplained moves over 25%. Start an `index_membership.csv` (symbol, start, end, source).
 **Done when:** `ingest` can be rerun safely, writes a data-quality report, and lists any missing symbols.
 
-### [ ] Phase 2: Volatility (first working version)
+### [x] Phase 2: Volatility (first working version)
 Baselines: 20-day rolling standard deviation, EWMA (lambda 0.94). Models: GARCH(1,1) and GJR-GARCH with Student-t errors. Walk-forward: at least 3 years of training, refit every 21 trading days. Fit on returns x 100 and convert back.
 **Done when:** `backtest` reports QLIKE loss per model against squared returns, plus a Diebold-Mariano test against EWMA. A test proves that changing future prices does not change past forecasts.
 
-### [ ] Phase 3: Honest ranges
+### [x] Phase 3: Honest ranges
 80% ranges using adaptive conformal prediction on `|return - mean| / sigma`.
 **Done when:** the report shows coverage, average width and interval score, overall and in high-volatility periods, with a Kupiec coverage test and a calibration chart.
 
@@ -117,16 +118,18 @@ Baselines: 20-day rolling standard deviation, EWMA (lambda 0.94). Models: GARCH(
 A scheduled job runs around 19:30 IST: score past forecasts, then record new ones.
 Commit-reveal: before the market opens, publish only a salted SHA-256 hash of the forecast file. Reveal the file and salt after scoring. This proves the forecast came first without publishing stock tips. Use a GitHub Actions run as the third-party timestamp.
 **Done when:** it runs 3 trading days unattended, skips holidays, voids late forecasts, and a script verifies every hash.
+Status 2026-12-08: code and tests done; needs the DATABASE_URL secret and 3 unattended trading days.
 
-### [ ] Phase 5: Market mood and ML
+### [x] Phase 5: Market mood and ML
 A 2-3 state HMM on index returns and volatility. LightGBM across all stocks with past-only features: 1/5/20-day returns, volatility, volume change, VIX, return relative to the index, HMM state. Baseline: predict zero return.
 **Done when:** an ablation table shows what each addition changed. Report daily rank correlation and directional accuracy with confidence intervals. Expect about 50% direction; treat anything above 55% as a suspected leak and investigate.
 
 ### [ ] Phase 6: Open AI models
 Run Chronos and TimesFM zero-shot through the same interface. Use small versions that run on CPU or free Colab.
 **Done when:** one table compares all models on identical dates, with inference time. Both join the live scoreboard as new versions.
+Status 2026-12-08: comparison table done; live versions not yet run.
 
-### [ ] Phase 7: Portfolio and crash tests
+### [x] Phase 7: Portfolio and crash tests
 Virtual Rs 1,00,000. Long-only, max 10% per stock, weekly rebalance. Ledoit-Wolf covariance, minimum-CVaR weights. Costs configurable, default 0.20% per side. Trade at the next day's price, never the signal-day close. Compare with equal weight and NIFTYBEES (dividend-adjusted).
 Stress: block-bootstrap Monte Carlo and a Feb-Mar 2020 replay.
 **Done when:** the report shows return, volatility, Sharpe, max drawdown, CVaR and turnover, after costs, against both benchmarks.
@@ -134,6 +137,7 @@ Stress: block-bootstrap Monte Carlo and a Feb-Mar 2020 replay.
 ### [ ] Phase 8: Dashboard and write-up
 Pages: Scoreboard, Stock detail (past ranges vs actual), Model comparison, Portfolio and crash tests. Run the final test period once. README: result first, then method, failures, limitations, how to run.
 **Done when:** it is deployed, works on mobile, and a newcomer can run it from the README in 10 minutes.
+Status 2026-12-08: final test run once, README and dashboard built; not deployed, newcomer check not done.
 
 ## Success targets
 
@@ -176,3 +180,4 @@ Add one line per important choice: date, decision, reason.
 - 2026-12-07: Portfolio: min-CVaR(95%) on 252 days + 10 x Ledoit-Wolf variance ridge; stocks need >= 95% valid days (a 100% rule froze rebalancing for a year after market-wide data holes).
 - 2026-12-07: Dashboard JSON (forecast ranges + realised daily log returns for the last 250 dev days, weekly portfolio values) is committed under reports/dashboard; no raw OHLCV is committed.
 - 2026-12-07: Live job runs on GitHub Actions (19:30 IST) with a private PostgreSQL (DATABASE_URL secret) holding forecasts and salts; only hashes and post-scoring reveals are committed.
+- 2026-12-08: Final test run once at commit 80788d4; ACI coverage 77.5% missed the 78-82% target; settings kept unchanged.
