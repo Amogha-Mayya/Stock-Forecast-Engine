@@ -171,9 +171,11 @@ weekdays and skips NSE holidays. Each run:
 3. records tomorrow's forecasts and commits their hash
 4. runs `nifty verify`
 
-It needs one repository secret, `DATABASE_URL`, pointing to a private PostgreSQL database.
-That database holds the forecasts and salts until they are revealed. To run the same job
-locally against SQLite, use `uv run nifty live`.
+It needs one repository secret, `LIVE_DB_KEY`: any long random passphrase. The forecasts and
+salts live in a SQLite database that is committed only in encrypted form
+(`live/state.sqlite.enc`, AES-256), so nothing is readable before it is revealed. To use a
+PostgreSQL database instead, set `DATABASE_URL`. To run the same job locally, use
+`uv run nifty live`.
 
 ### Commands
 

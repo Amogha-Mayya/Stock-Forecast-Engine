@@ -1,5 +1,5 @@
 # Market data and secrets never get committed
-data/
+/data/
 .env
 *.parquet
 *.sqlite

@@ -181,3 +181,5 @@ Add one line per important choice: date, decision, reason.
 - 2026-12-07: Dashboard JSON (forecast ranges + realised daily log returns for the last 250 dev days, weekly portfolio values) is committed under reports/dashboard; no raw OHLCV is committed.
 - 2026-12-07: Live job runs on GitHub Actions (19:30 IST) with a private PostgreSQL (DATABASE_URL secret) holding forecasts and salts; only hashes and post-scoring reveals are committed.
 - 2026-12-08: Final test run once at commit 80788d4; ACI coverage 77.5% missed the 78-82% target; settings kept unchanged.
+- 2026-12-09: Live DB defaults to SQLite committed only as AES-256 ciphertext (live/state.sqlite.enc, key in the LIVE_DB_KEY secret); DATABASE_URL (Postgres) still overrides. Avoids an external DB account; salts stay private until reveal.
+- 2026-12-09: .gitignore anchored to /data/; the bare `data/` rule had also hidden src/nifty/data/ from git. Ruff isort pins nifty as first-party so CI and local agree.

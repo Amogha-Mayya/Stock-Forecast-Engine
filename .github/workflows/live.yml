@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # to redeploy the dashboard after publishing
 
 concurrency:
   group: live
@@ -19,7 +20,10 @@ jobs:
   live:
     runs-on: ubuntu-latest
     env:
+      # Either a PostgreSQL URL, or (simpler) a passphrase that encrypts the
+      # SQLite live database kept in the repo as live/state.sqlite.enc.
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      LIVE_DB_KEY: ${{ secrets.LIVE_DB_KEY }}
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v7
@@ -28,10 +32,17 @@ jobs:
           python-version: "3.12"
       - name: Require the private database
         run: |
-          if [ -z "$DATABASE_URL" ]; then
-            echo "Set the DATABASE_URL repository secret (PostgreSQL). Salts and unrevealed forecasts live there, never in git."
+          if [ -z "$DATABASE_URL" ] && [ -z "$LIVE_DB_KEY" ]; then
+            echo "Set the LIVE_DB_KEY repository secret (any long random passphrase),"
+            echo "or DATABASE_URL (PostgreSQL). Salts and unrevealed forecasts stay private."
             exit 1
           fi
+      - name: Decrypt the live database
+        if: env.DATABASE_URL == '' && hashFiles('live/state.sqlite.enc') != ''
+        run: |
+          mkdir -p data
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:LIVE_DB_KEY \
+            -in live/state.sqlite.enc -out data/live.sqlite
       - name: Cache model weights
         uses: actions/cache@v6
         with:
@@ -42,11 +53,26 @@ jobs:
         run: uv run nifty live
       - name: Verify every published hash
         run: uv run nifty verify
+      - name: Encrypt the live database
+        if: env.DATABASE_URL == ''
+        run: |
+          if [ ! -f data/live.sqlite ]; then echo "no database yet (holiday?)"; exit 0; fi
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:LIVE_DB_KEY \
+            -in data/live.sqlite -out live/state.sqlite.enc
+      - name: Refresh the dashboard's live scoreboard
+        run: uv run nifty export-dashboard
       - name: Publish commitments and reveals
+        id: publish
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add live/
+          git add live/ reports/dashboard/live.json
           if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
           git commit -m "live: $(date -u +%Y-%m-%dT%H:%MZ) run ${{ github.run_id }}"
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Redeploy the dashboard
+        if: steps.publish.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
