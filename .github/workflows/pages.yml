@@ -1,5 +1,6 @@
-# Deploys the static dashboard to GitHub Pages. Enable once:
-# Settings -> Pages -> Source: GitHub Actions.
+# Deploys the static dashboard to GitHub Pages at
+# https://amogha-mayya.github.io/Stock-Forecast-Agent/ (enable once: Settings -> Pages ->
+# Source: GitHub Actions). The live job also redeploys it after each published run.
 name: pages
 
 on:
