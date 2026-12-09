@@ -1,145 +1,185 @@
 # NIFTY 50 Forecasting Engine
 
+[![CI](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/ci.yml)
+[![Dashboard](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/pages.yml/badge.svg)](https://amogha-mayya.github.io/Stock-Forecast-Agent/)
+[![Live record](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/live.yml/badge.svg)](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/live.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+
+**Live dashboard: https://amogha-mayya.github.io/Stock-Forecast-Agent/**
+
 > **Research project. Not investment advice.** It forecasts ranges, not prices, and has no
 > buy or sell signals. The portfolio uses paper money only.
 
-This project forecasts the **next-day return range and volatility** of NIFTY 50 stocks. It then
-grades those forecasts against simple baselines, first on a held-out year and then live, using a
-tamper-evident record.
+This engine answers one question for each NIFTY 50 stock: **how far is it likely to move
+tomorrow?** It forecasts tomorrow's volatility and an 80% range for tomorrow's return. It then
+grades itself against simple baselines: first on a held-out year it saw only once, and now
+live, every trading day, using a tamper-evident record.
 
-Every number below comes from a saved run in [`reports/`](reports/). All results use **today's
-NIFTY 50 list, not point-in-time membership, so they are survivorship-biased.**
+It is judged on **calibration and honest evaluation**, not on how good the results look. Where
+a model failed, this README says so.
+
+## At a glance
+
+| | |
+|---|---|
+| **Forecasts** | Next-day volatility and 80% return range for 50 stocks |
+| **Models** | EWMA, GARCH, GJR-GARCH, adaptive conformal ranges, HMM regimes, LightGBM, Chronos, TimesFM |
+| **Evaluation** | Walk-forward only. Losses averaged across stocks per day before any significance test. |
+| **Held-out test** | 2025-12-07 to 2026-12-06, run exactly once ([lock file](reports/final_test/LOCK.json)) |
+| **Live record** | Daily at 19:30 IST. A salted SHA-256 hash is published before the market opens, and the forecasts are revealed after scoring. |
+| **Stack** | Python 3.12 · `arch` · `hmmlearn` · LightGBM · cvxpy · FastAPI · React + TypeScript · GitHub Actions |
+
+Every number below comes from a saved run in [`reports/`](reports/). All results use
+**today's NIFTY 50 list rather than point-in-time membership, so they are
+survivorship-biased.**
 
 ## Results
 
-### Final test: 2025-12-07 to 2026-12-06, run once ([report](reports/final_test/final_test.md))
+### Final test: run once, on a year the models never saw ([full report](reports/final_test/final_test.md))
 
-Every choice was frozen during development, and this window was run a single time
-([lock file](reports/final_test/LOCK.json), [attempt log](reports/final_test/attempts.jsonl)).
-
-| Question | Result | Target |
+| Question | Answer | Target |
 |---|---|---|
-| Does the best volatility model beat EWMA? | GJR-GARCH-t, QLIKE −7.170 vs −7.109, one-sided Diebold-Mariano **p = 0.013** | p < 0.05 ✓ |
-| Do the 80% ranges contain the actual return 80% of the time? | Adaptive conformal **77.5%** (daily CI 75.3–79.6%); in high-volatility days 66.9% | 78–82% ✗ |
-| Can the next day's direction be predicted? | LightGBM R² +0.43% vs predicting zero, **not significant** (p = 0.36); direction 52.9% [50.2%, 55.7%] | about 50% expected |
-| Paper portfolio, after costs | min-CVaR −2.7%, equal weight +3.1%, NIFTYBEES −0.7% | — |
+| Does the best volatility model beat the EWMA baseline? | **Yes.** GJR-GARCH-t QLIKE −7.170 vs −7.109, one-sided Diebold-Mariano **p = 0.013** | p < 0.05 ✅ |
+| Do the 80% ranges hold the actual return 80% of the time? | **Not quite: 77.5%** (daily CI 75.3–79.6%). On high-volatility days, 66.9%. | 78–82% ❌ |
+| Can tomorrow's direction be predicted? | **No.** LightGBM R² +0.43% vs predicting zero, not significant (p = 0.36). Direction 52.9% [50.2, 55.7]. | ~50% expected |
+| Paper portfolio over the year, after costs | min-CVaR −2.7% · equal weight +3.1% · NIFTYBEES −0.7% | — |
 
-### Development period, 2018 to 2025 (walk-forward)
+### Development period (2018–2025, walk-forward)
 
-- **Volatility** ([report](reports/volatility_backtest.md)): GJR-GARCH-t had the lowest QLIKE.
-  It beat EWMA with p = 0.0002, over 1,928 days and 49 stocks, and did better than EWMA on 84%
-  of individual stocks. The 20-day rolling standard deviation was clearly worst.
-- **Ranges** ([report](reports/range_backtest.md), [chart](reports/calibration.png)): adaptive
-  conformal reached 80.2% coverage, and no stock failed a Kupiec test at 5%, versus 33% of
-  stocks for the plain ±1.28σ ranges. When India VIX was in its top quartile, coverage fell to
-  78.5%.
-- **Direction** ([report](reports/ml_backtest.md)): no LightGBM variant beat predicting a zero
-  return; every out-of-sample R² was negative. Adding market-wide features (VIX, HMM regime)
-  made R² worse. The only signal was a small cross-sectional one: rank IC +0.018 once
-  relative-to-index features were added.
-- **Foundation models** ([report](reports/model_comparison.md); ⚠ possibly contaminated):
-  Chronos-3-mini was well calibrated but not significantly better than EWMA (p = 0.15).
-  TimesFM 2.5 was worse than EWMA and covered only 78.2%. Both took about 30–35 ms per forecast
-  on CPU, against about 1 ms for GARCH.
-- **Portfolio** ([report](reports/portfolio.md), [chart](reports/portfolio.png)), Rs 1,00,000
-  over 2016–2025 after 0.20% costs per side:
+**Volatility** ([report](reports/volatility_backtest.md)). GJR-GARCH with Student-t errors
+had the lowest loss of the four models. It beat EWMA with p = 0.0002 over 1,928 days, and
+did better on 84% of individual stocks.
 
-  | | min-CVaR | equal weight | NIFTYBEES |
-  |---|---|---|---|
-  | Annual return | 15.1% | 24.8% | 15.1% |
-  | Annual volatility | 13.8% | 16.7% | 14.7% |
-  | Max drawdown | −32.5% | −38.3% | −36.3% |
-  | Daily CVaR 95% | 1.94% | 2.45% | 2.17% |
-  | Feb–Mar 2020 | −19.8% | −28.1% | −27.7% |
+**Ranges** ([report](reports/range_backtest.md)). Adaptive conformal ranges covered 80.2%,
+and no stock failed a Kupiec coverage test, against 33% of stocks for plain ±1.28σ ranges.
+In the most volatile quarter of days (top quartile of India VIX), coverage fell to 78.5%.
 
-  Min-CVaR cut risk as designed, but its return was no better than the index ETF.
+<p align="center"><img src="reports/calibration.png" alt="Calibration chart: share of returns inside the range at each nominal level" width="640"></p>
+
+**Direction** ([report](reports/ml_backtest.md)). No LightGBM variant beat predicting a zero
+return, and every out-of-sample R² was negative. The only trace of signal was a small
+cross-sectional one: rank IC +0.018 once features relative to the index were added.
+
+**Foundation models** ([report](reports/model_comparison.md), ⚠ possibly contaminated).
+Chronos-3-mini was well calibrated but not significantly better than EWMA (p = 0.15).
+TimesFM 2.5 was worse than EWMA. Each took about 30–35 ms per forecast on CPU, against about
+1 ms for GARCH.
+
+**Portfolio** ([report](reports/portfolio.md)). Rs 1,00,000 of paper money from 2016 to
+2025, after 0.20% costs per side:
+
+| | min-CVaR | equal weight | NIFTYBEES |
+|---|---|---|---|
+| Annual return | 15.1% | 24.8% | 15.1% |
+| Annual volatility | 13.8% | 16.7% | 14.7% |
+| Max drawdown | −32.5% | −38.3% | −36.3% |
+| Daily CVaR 95% | 1.94% | 2.45% | 2.17% |
+| Feb–Mar 2020 replay | −19.8% | −28.1% | −27.7% |
+
+<p align="center"><img src="reports/portfolio.png" alt="Portfolio value over time for min-CVaR, equal weight and NIFTYBEES" width="640"></p>
+
+Min-CVaR cut risk as designed, losing about 8 points less than NIFTYBEES in the 2020 crash, but it earned no
+more than the index ETF.
 
 ### Live record
 
-The daily job publishes a salted SHA-256 hash of tomorrow's forecasts before 09:00 IST and
-reveals the forecasts after scoring. See [`live/`](live/). **It has not started yet**: it
-needs the repository secret described under [Run it live](#run-it-live). Until there are 60
-live trading days, the coverage target above is open.
+Each evening the job publishes a hash of tomorrow's forecasts. The forecasts themselves are
+revealed only after they have been scored, so the hash proves they came first without
+publishing tips. The record lives in [`live/`](live/), and its scoreboard is on the
+[dashboard](https://amogha-mayya.github.io/Stock-Forecast-Agent/). The coverage target is
+judged over the first 60 live trading days.
 
-## Method
+## How it works
 
-**Target.** `r[t+1] = ln(adj_close[t+1] / adj_close[t])` on NSE trading days. A forecast made
-after the close of day `t` uses only data up to `t`.
+```
+ prices (Yahoo, from 2015)
+   │  validate: duplicates, gaps, bad prices, >25% moves, holiday fillers
+   ▼
+ log returns on NSE trading days (gaps stay gaps, never fake 0% returns)
+   │
+   ├─► volatility models ──► σ for tomorrow
+   │                           │
+   │                           ▼
+   │                     adaptive conformal ──► 80% range
+   │
+   ├─► HMM market regime + features ──► LightGBM (return; checked against zero)
+   │
+   └─► min-CVaR weights ──► paper portfolio, costs, crash tests
+```
 
-**Volatility models** ([`models/volatility.py`](src/nifty/models/volatility.py)):
+**Target.** `r[t+1] = ln(adj_close[t+1] / adj_close[t])`. A forecast made after the close of
+day `t` uses only data up to `t`.
 
-- **Rolling 20-day sd:** tomorrow is like the last 20 days.
+**Volatility** ([`models/volatility.py`](src/nifty/models/volatility.py)):
+
+- **20-day rolling sd:** assumes tomorrow is like the last month.
 - **EWMA:** `σ²[t+1] = 0.94·σ²[t] + 0.06·r[t]²`. Recent days count more.
-- **GARCH(1,1):** `σ²[t+1] = ω + α·ε[t]² + β·σ²[t]`. Shocks raise volatility, which then
-  decays back to a long-run level `ω/(1−α−β)`.
-- **GJR-GARCH:** adds `γ·ε[t]²` on down days, so falls raise volatility more than rises
-  (the leverage effect).
+- **GARCH(1,1):** `σ²[t+1] = ω + α·ε[t]² + β·σ²[t]`. A shock raises volatility, which then
+  decays back to a long-run level.
+- **GJR-GARCH:** adds `γ·ε[t]²` on down days only, because falls raise volatility more than
+  rises do (the leverage effect).
 
-Both GARCH models use Student-t errors for fat tails. They are fitted on returns × 100 with
-`arch`, on an expanding window of at least 756 sessions, and refitted every 21 sessions.
+Both GARCH models use Student-t errors for fat tails. They are refitted every 21 sessions on
+at least 3 years of history.
 
-**Scoring volatility.** The loss is QLIKE: `ln σ² + r²/σ²`. It is minimised by the true
-variance and still ranks models fairly when the noisy `r²` stands in for that variance.
-Stocks move together, so the loss is first averaged across stocks for each day. A
-Diebold-Mariano test with Newey-West errors then compares the resulting daily series against
-EWMA.
+**Scoring volatility.** The loss is QLIKE: `ln σ² + r²/σ²`. It ranks models fairly even
+though the realised `r²` is a noisy stand-in for the true variance. Stocks move together, so
+the loss is averaged across stocks for each day first. A Diebold-Mariano test (Newey-West
+errors) then compares the resulting daily series against EWMA.
 
-**Ranges** ([`models/conformal.py`](src/nifty/models/conformal.py)). Each day has a score
-`s = |r − mean| / σ`, the miss measured in sigmas. The range is `mean ± q·σ`, where `q` is a
-quantile of the last 250 scores. The quantile level adapts after each day:
-`α ← α + 0.005·(0.2 − miss)`. Misses widen the next range and hits narrow it. This is adaptive
-conformal inference (Gibbs & Candès, 2021).
+**Ranges** ([`models/conformal.py`](src/nifty/models/conformal.py)). Each day's miss is
+measured in sigmas: `s = |r − mean| / σ`. The range is `mean ± q·σ`, where `q` is a quantile
+of the last 250 misses. That quantile adapts after every day,
+`α ← α + 0.005·(0.2 − miss)`, so misses widen the next range and hits narrow it. This is
+adaptive conformal inference (Gibbs & Candès, 2021).
 
-**Market mood and ML.** A 3-state Gaussian HMM runs on index returns and volatility. Its
-filtered probabilities are computed by running `predict_proba` on data up to `t` and keeping
-only the last row. LightGBM is trained across all stocks on past-only features, with fixed
-hyperparameters and quarterly refits, and compared against predicting a zero return.
+**Regimes and ML.** A 3-state HMM runs on index returns and volatility. It is run only on
+data up to each day, and only the last row is kept, so no future data leaks in. LightGBM is
+trained across all stocks with fixed hyperparameters and quarterly refits.
 
-**Portfolio.** Each week's signal comes from the last close of the week, and trades fill at
-the next session's close. Weights minimise CVaR at 95% (the Rockafellar-Uryasev linear
-program) on 252 days of returns, plus a small Ledoit-Wolf variance term. Long-only, at most
-10% per stock. Stress tests are a joint 20-day block bootstrap and a Feb–Mar 2020 replay.
+**Portfolio.** Weekly rebalancing that fills at the next session's close, never at the
+signal-day close. Weights minimise 95% CVaR (Rockafellar-Uryasev) over 252 days, with a
+Ledoit-Wolf term. Long-only, at most 10% per stock. The crash tests are a block-bootstrap
+Monte Carlo and a replay of Feb–Mar 2020.
 
-**Guarantees, each enforced by a test:**
+### Guarantees, each enforced by a test
 
-- Changing future prices leaves every past forecast unchanged. This is tested for the
-  volatility models, features, HMM, LightGBM and ACI.
-- Missing days are never filled, so a gap can't become a fake 0% return.
-- Live forecasts are append-only: database triggers block UPDATE and DELETE.
-- Forecasts recorded after 09:00 IST on their target day are void.
-- `nifty verify` recomputes every published hash.
+- **No look-ahead:** changing future prices never changes a past forecast. This is tested for
+  every model, the features, the HMM and the conformal ranges.
+- **No invented data:** missing days stay missing, and nothing is forward-filled.
+- **Append-only record:** database triggers block edits and deletes of live forecasts.
+- **Late means void:** a forecast recorded after 09:00 IST on its target day doesn't count.
+- **Verifiable:** `nifty verify` recomputes every published hash.
 
 ## What failed or surprised us
 
-- **The adaptive ranges under-covered in the final year (77.5%) and in turbulent markets
-  (67%).** Adaptation at γ = 0.005 is slow, so after a volatility jump coverage recovers only
-  over weeks. The plain parametric range happened to land on 80.1% in that window. These
-  settings stay as they are; the final window is not a tuning set.
-- **Return direction is not predictable here.** Every development R² was negative.
-- **Min-CVaR traded a lot** (4.1× a year, Rs 34,559 in costs), and that ate its edge.
-- **Data needed care.** Yahoo had zero-volume "holiday filler" bars, two NIFTYBEES bars at 1/10
-  scale, and demergers (Tata Motors, October 2025) that it never adjusted. All are listed in
-  [`config/data_events.csv`](config/data_events.csv) and
-  [`reports/data_quality.md`](reports/data_quality.md).
-- **One bug was caught by its own symptom.** An early portfolio rule required 252 perfectly
-  clean days, so a single market-wide data hole froze rebalancing for a year. It now requires
-  ≥ 95% valid days.
+- **Ranges under-covered in the final year (77.5%), and badly in turbulent weeks (67%).** The
+  adaptation step is small, so after a volatility jump the ranges take weeks to catch up. The
+  settings were not changed afterwards, because the final window is not a tuning set.
+- **Direction is not predictable here.** That is the expected answer, and the pipeline was
+  built to show a leak if it ever claimed otherwise.
+- **Min-CVaR traded a lot** (4.1× a year, Rs 34,559 in costs), which ate its edge.
+- **Free data is messy.** Yahoo had holiday filler bars, two ETF bars at 1/10 scale, and a
+  demerger it never adjusted. Every fix is listed with a reason in
+  [`config/data_events.csv`](config/data_events.csv).
+- **A bug caught by its own symptom.** An early rule needed 252 perfectly clean days per
+  stock, and one market-wide data hole froze rebalancing for a year. It now needs ≥ 95%.
 
 ## Limitations
 
-- **Survivorship bias.** The universe is today's NIFTY 50, so past winners are over-represented;
-  this especially flatters equal weight. Point-in-time membership is still to be sourced.
-- **Possible contamination.** Chronos and TimesFM may have seen these prices in pretraining.
-  Only their live results will be clean.
-- **Data source.** Yahoo Finance adjusted closes, which have known errors (above).
-- **Simplified execution.** Daily closes only: no intraday data, slippage model or taxes.
-- **Short history.** One year of final test is about 244 days, and the live record needs 60
-  days before its coverage means much.
+- **Survivorship bias:** today's index members are over-represented winners. This
+  especially flatters equal weight.
+- **Possible contamination:** Chronos and TimesFM may have seen these prices in
+  pretraining. Only their live results are clean.
+- **Data:** Yahoo Finance adjusted closes, which have known errors.
+- **Execution:** daily closes only. No slippage model, no taxes.
+- **Sample size:** one test year (about 244 days). The live record needs 60 days before its
+  coverage figure means much.
 
-## How to run
+## Run it yourself
 
-You need Linux or macOS and an internet connection for the price download. The full setup
-takes about 5 minutes.
+You need Linux or macOS and internet access for the price download. Setup takes about
+5 minutes.
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh      # installs uv (Python manager)
@@ -150,32 +190,16 @@ uv run nifty ingest                                  # ~30 s: prices -> data/, r
 uv run nifty backtest                                # ~3 min: volatility, ranges, ML, portfolio
 ```
 
-Optional steps:
+Optional:
 
 ```bash
-uv sync --group foundation                           # CPU PyTorch + Chronos + TimesFM (~1 GB)
+uv sync --group foundation                                   # CPU PyTorch + Chronos + TimesFM (~1 GB)
 uv run --group foundation nifty backtest --part foundation   # ~20 min
 uv run nifty export-dashboard && (cd web && npm ci && npm run dev)   # dashboard on :5173
-uv run nifty serve                                   # API + built dashboard on :8000
+uv run nifty serve                                           # API + built dashboard on :8000
 ```
 
-The final test is already locked. `uv run nifty final-test` refuses to run again.
-
-### Run it live
-
-The workflow [`.github/workflows/live.yml`](.github/workflows/live.yml) runs at 19:30 IST on
-weekdays and skips NSE holidays. Each run:
-
-1. ingests prices
-2. scores and reveals yesterday's forecasts
-3. records tomorrow's forecasts and commits their hash
-4. runs `nifty verify`
-
-It needs one repository secret, `LIVE_DB_KEY`: any long random passphrase. The forecasts and
-salts live in a SQLite database that is committed only in encrypted form
-(`live/state.sqlite.enc`, AES-256), so nothing is readable before it is revealed. To use a
-PostgreSQL database instead, set `DATABASE_URL`. To run the same job locally, use
-`uv run nifty live`.
+The final test is locked: `uv run nifty final-test` refuses to run a second time.
 
 ### Commands
 
@@ -186,9 +210,37 @@ PostgreSQL database instead, set `DATABASE_URL`. To run the same job locally, us
 | `nifty forecast` / `nifty score` | Record tomorrow's forecasts / grade past ones |
 | `nifty live` | The daily job: skip holidays, ingest, score, forecast |
 | `nifty verify` | Recompute every published hash |
-| `nifty export-dashboard`, `nifty serve` | Dashboard data / API and web server |
+| `nifty export-dashboard` / `nifty serve` | Dashboard data / API and web server |
 
-Quality checks: `uv run ruff check . && uv run mypy src`. CI runs these plus the tests and
-the web build.
+### Run your own live record
 
-**Research project. Not investment advice.**
+The [`live` workflow](.github/workflows/live.yml) runs at 19:30 IST on weekdays and skips NSE
+holidays. Each run scores and reveals yesterday's forecasts, records tomorrow's, commits
+their hash, verifies every hash, and redeploys the dashboard.
+
+It needs one repository secret, `LIVE_DB_KEY`, which can be any long random passphrase
+(`openssl rand -base64 32`). Forecasts and salts are kept in a SQLite database that is
+committed only as AES-256 ciphertext (`live/state.sqlite.enc`), so nothing is readable
+before it is revealed. Set `DATABASE_URL` to use PostgreSQL instead.
+
+## Project layout
+
+```
+config/          settings, index membership, reviewed data events
+src/nifty/
+  data/          providers, validation, NSE trading calendar
+  features/      past-only features
+  models/        one file per model, one shared interface
+  evaluation/    walk-forward, metrics, statistical tests, final test
+  live/          daily job, scoring, commit-reveal
+  portfolio/     optimiser, costs, stress tests
+  api/           FastAPI and dashboard export
+web/             React + TypeScript dashboard
+reports/         every saved result quoted above
+live/            the public live record (hashes, reveals, scoreboard)
+```
+
+---
+
+**Research project. Not investment advice.** No order-placement code exists in this
+repository.

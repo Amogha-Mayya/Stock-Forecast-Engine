@@ -97,10 +97,10 @@ uv run nifty score       # grade past forecasts
 
 ## Build plan
 
-### [ ] Phase 0: Setup
+### [x] Phase 0: Setup
 Project skeleton, config, CLI, CI.
 **Done when:** tests, lint and type checks pass locally and in CI.
-Status 2026-12-08: passes locally (ruff, mypy strict, 67 tests, web build); CI unverified until pushed.
+Verified 2026-12-09: CI green on GitHub at a03c032.
 
 ### [x] Phase 1: Data
 Daily adjusted OHLCV from 2015 for NIFTY 50 stocks (`.NS` tickers), the index (`^NSEI`) and India VIX (`^INDIAVIX`). Checks for duplicates, gaps, non-positive prices and unexplained moves over 25%. Start an `index_membership.csv` (symbol, start, end, source).
