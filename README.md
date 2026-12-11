@@ -1,11 +1,11 @@
 # NIFTY 50 Forecasting Engine
 
-[![CI](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/ci.yml)
-[![Dashboard](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/pages.yml/badge.svg)](https://amogha-mayya.github.io/Stock-Forecast-Agent/)
-[![Live record](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/live.yml/badge.svg)](https://github.com/Amogha-Mayya/Stock-Forecast-Agent/actions/workflows/live.yml)
+[![CI](https://github.com/Amogha-Mayya/Stock-Forecast-Engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Amogha-Mayya/Stock-Forecast-Engine/actions/workflows/ci.yml)
+[![Dashboard](https://github.com/Amogha-Mayya/Stock-Forecast-Engine/actions/workflows/pages.yml/badge.svg)](https://amogha-mayya.github.io/Stock-Forecast-Engine/)
+[![Live record](https://github.com/Amogha-Mayya/Stock-Forecast-Engine/actions/workflows/live.yml/badge.svg)](https://github.com/Amogha-Mayya/Stock-Forecast-Engine/actions/workflows/live.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 
-**Live dashboard: https://amogha-mayya.github.io/Stock-Forecast-Agent/**
+**Live dashboard: https://amogha-mayya.github.io/Stock-Forecast-Engine/**
 
 > **Research project. Not investment advice.** It forecasts ranges, not prices, and has no
 > buy or sell signals. The portfolio uses paper money only.
@@ -86,7 +86,7 @@ more than the index ETF.
 Each evening the job publishes a hash of tomorrow's forecasts. The forecasts themselves are
 revealed only after they have been scored, so the hash proves they came first without
 publishing tips. The record lives in [`live/`](live/), and its scoreboard is on the
-[dashboard](https://amogha-mayya.github.io/Stock-Forecast-Agent/). The coverage target is
+[dashboard](https://amogha-mayya.github.io/Stock-Forecast-Engine/). The coverage target is
 judged over the first 60 live trading days.
 
 ## How it works
@@ -183,7 +183,7 @@ You need Linux or macOS and internet access for the price download. Setup takes 
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh      # installs uv (Python manager)
-git clone https://github.com/Amogha-Mayya/Stock-Forecast-Agent.git && cd Stock-Forecast-Agent
+git clone https://github.com/Amogha-Mayya/Stock-Forecast-Engine.git && cd Stock-Forecast-Engine
 uv sync                                              # Python 3.12 + dependencies
 uv run pytest                                        # 67 tests, offline
 uv run nifty ingest                                  # ~30 s: prices -> data/, report -> reports/
