@@ -1,0 +1,14 @@
+{
+  "target_date": "2026-12-16",
+  "sha256": "883e479c9ed180ff96f5d994a692dcfb0f33e2e174d966579d4663800434f818",
+  "scheme": "sha256(salt_hex + '\\n' + file_utf8)",
+  "created_at_utc": "2026-12-15T11:10:29+00:00",
+  "deadline_utc": "2026-12-16T03:30:00+00:00",
+  "n_forecasts": 198,
+  "models": [
+    "chronos3_mini@v1",
+    "ewma+aci@v1",
+    "gjr_garch_t+aci@v1",
+    "timesfm2p5_200m@v1"
+  ]
+}
