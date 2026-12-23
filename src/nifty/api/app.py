@@ -64,7 +64,8 @@ def portfolio() -> Any:
 
 def _mount_static(app: FastAPI, dist: Path) -> None:
     if dist.exists():
-        app.mount("/data", StaticFiles(directory=DASHBOARD), name="data")
+        if DASHBOARD.exists():
+            app.mount("/data", StaticFiles(directory=DASHBOARD), name="data")
         app.mount("/", StaticFiles(directory=dist, html=True), name="web")
 
 

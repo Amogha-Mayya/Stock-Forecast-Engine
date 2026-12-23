@@ -68,6 +68,8 @@ def run_foundation_rows(
         fn([np.zeros(CONTEXT)])  # load weights before timing
         t0, n = time.perf_counter(), 0
         for d in dates:
+            if d not in nxt.index:
+                continue
             hist = rets.loc[:d]
             tickers, ctx = [], []
             for t in rets.columns:
@@ -184,6 +186,7 @@ def run_foundation_backtest(s: Settings) -> dict[str, Any]:
     write_json(reports / "model_comparison.json", rep)
     (reports / "model_comparison.md").write_text(render(rep), encoding="utf-8")
     bt = resolve(s.data.raw_dir).parent / "backtest"
+    bt.mkdir(parents=True, exist_ok=True)
     rows.to_parquet(bt / "model_comparison_rows.parquet")
     return rep
 

@@ -12,7 +12,6 @@ A lock file records the run; a second run is refused.
 from __future__ import annotations
 
 import json
-import multiprocessing
 import time
 from datetime import UTC, datetime
 from typing import Any
@@ -31,8 +30,6 @@ from nifty.models.ml import walk_forward_ml
 from nifty.portfolio.backtest import SimResult, metrics
 from nifty.portfolio.run import simulate_strategies
 from nifty.runinfo import git_commit, run_metadata, write_json
-
-_MP = multiprocessing.get_context("forkserver")
 
 
 class FinalTestLockedError(RuntimeError):

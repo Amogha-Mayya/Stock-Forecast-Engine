@@ -3,7 +3,8 @@ import { RankedBars } from "../components/charts";
 import { num, pct, useData, type Summary } from "../data";
 
 export default function Models() {
-  const { data: s } = useData<Summary>("summary");
+  const { data: s, error } = useData<Summary>("summary");
+  if (error) return <div className="empty">Failed to load data: {error}</div>;
   if (!s) return <div className="empty">Loading…</div>;
   const v = s.volatility?.stocks;
   const r = s.ranges;

@@ -87,7 +87,7 @@ def check_filler(ticker: str, df: pd.DataFrame) -> list[Issue]:
 def load_events(path: Path) -> pd.DataFrame:
     """Reviewed events: ``drop_row`` (bad bar), ``drop_return`` (price real, return
     across it not economic), ``keep`` (real move, explained)."""
-    df = pd.read_csv(path, dtype=str)
+    df = pd.read_csv(path, dtype=str, keep_default_na=False)
     if list(df.columns) != ["ticker", "date", "action", "reason"]:
         raise ValueError(f"{path} must have columns ticker,date,action,reason")
     bad = set(df["action"]) - {"drop_row", "drop_return", "keep"}
@@ -153,7 +153,8 @@ def validate_frame(
     issues += check_non_positive(ticker, df)
     issues += check_missing_prices(ticker, df)
     issues += check_off_calendar(ticker, df, sessions)
-    issues += check_filler(ticker, df[df.index.isin(sessions)])
+    deduped = df[~df.index.duplicated(keep="first")].sort_index()
+    issues += check_filler(ticker, deduped[deduped.index.isin(sessions)])
     clean = clean_frame(ticker, df, sessions, events)
     issues += check_gaps(ticker, clean, sessions)
     if ticker != vix_symbol:  # VIX is a volatility level; 25 % days are normal

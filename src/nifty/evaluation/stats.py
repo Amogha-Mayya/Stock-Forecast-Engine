@@ -24,8 +24,11 @@ def newey_west_variance(x: np.ndarray, lags: int | None = None) -> float:
     """Long-run variance of the mean of ``x`` (HAC, Bartlett weights)."""
     x = np.asarray(x, dtype=float)
     n = len(x)
+    if n == 0:
+        raise ValueError("newey_west_variance requires at least one observation")
     if lags is None:
         lags = math.floor(4 * (n / 100) ** (2 / 9))
+    lags = min(lags, n - 1)
     u = x - x.mean()
     lrv = float(u @ u) / n
     for k in range(1, lags + 1):
@@ -83,6 +86,8 @@ def kupiec_pof(misses: int, n: int, expected_rate: float) -> KupiecResult:
     H0: the miss rate equals ``expected_rate`` (0.2 for an 80 % range).
     LR = -2 ln[ L(p0) / L(p_hat) ] ~ chi2(1). Assumes misses are independent.
     """
+    if n == 0:
+        raise ValueError("kupiec_pof requires n > 0")
     p0, x = expected_rate, misses
     ph = x / n
 
@@ -112,7 +117,7 @@ def mean_ci_hac(x: np.ndarray, level: float = 0.95) -> tuple[float, float, float
     x = np.asarray(x, float)
     x = x[~np.isnan(x)]
     n = len(x)
-    se = math.sqrt(newey_west_variance(x) / n)
+    se = math.sqrt(max(newey_west_variance(x), 0.0) / n)
     z = float(stats.norm.ppf(0.5 + level / 2))
     m = float(x.mean())
     return m, m - z * se, m + z * se

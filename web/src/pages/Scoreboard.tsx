@@ -4,8 +4,11 @@ import { num, pct, useData, type Live, type Summary } from "../data";
 const LIVE_TARGET_DAYS = 60;
 
 export default function Scoreboard() {
-  const { data: live } = useData<Live>("live");
-  const { data: sum } = useData<Summary>("summary");
+  const { data: live, error: liveErr } = useData<Live>("live");
+  const { data: sum, error: sumErr } = useData<Summary>("summary");
+  if (liveErr || sumErr) {
+    return <div className="empty">Failed to load data: {liveErr ?? sumErr}</div>;
+  }
   const models = Object.entries(live?.scoreboard.models ?? {});
   const main = live?.scoreboard.models["gjr_garch_t+aci@v1"];
   const ranges = sum?.ranges;
@@ -60,8 +63,10 @@ export default function Scoreboard() {
               series={[{ key: "c", label: "daily coverage", color: "var(--s1)", values: main.daily.map((d) => d.coverage) }]} height={200} />
           )}
         </div>
-      ) : (
+      ) : live ? (
         <div className="card empty">No live forecasts have been scored yet. The record starts once the daily job runs.</div>
+      ) : (
+        <div className="card empty">Loading…</div>
       )}
       {live && live.commitments.length > 0 && (
         <details>

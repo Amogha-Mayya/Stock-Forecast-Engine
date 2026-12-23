@@ -6,12 +6,12 @@ changing a backtest.
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, time, timedelta
 from pathlib import Path
 from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "config" / "settings.yaml"
@@ -66,6 +66,15 @@ class LiveSettings(_Strict):
     forecast_deadline_ist: str
     job_time_ist: str
     foundation_models: bool
+
+    @field_validator("forecast_deadline_ist", "job_time_ist")
+    @classmethod
+    def _valid_hhmm(cls, v: str) -> str:
+        parts = v.split(":")
+        if len(parts) != 2 or not all(len(p) == 2 and p.isdigit() for p in parts):
+            raise ValueError(f"expected HH:MM (24-hour), got {v!r}")
+        time(int(parts[0]), int(parts[1]))
+        return v
 
 
 class PortfolioSettings(_Strict):

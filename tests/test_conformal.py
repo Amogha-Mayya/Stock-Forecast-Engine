@@ -47,3 +47,14 @@ def test_interval_score_penalises_misses() -> None:
     lo, hi = np.array([-1.0]), np.array([1.0])
     assert interval_score(lo, hi, np.array([0.0]), 0.2)[0] == 2.0
     assert interval_score(lo, hi, np.array([2.0]), 0.2)[0] == 2.0 + 10 * 1.0
+
+
+def test_aci_rejects_invalid_inputs() -> None:
+    import pytest
+
+    with pytest.raises(ValueError, match="finite"):
+        adaptive_conformal(np.array([0.0, np.nan]), np.array([0.01, 0.01]), np.array([0.0, 0.0]))
+    with pytest.raises(ValueError, match="positive"):
+        adaptive_conformal(np.array([0.0, 0.0]), np.array([0.01, 0.0]), np.array([0.0, 0.0]))
+    with pytest.raises(ValueError, match="same length"):
+        adaptive_conformal(np.array([0.0]), np.array([0.01, 0.01]), np.array([0.0]))

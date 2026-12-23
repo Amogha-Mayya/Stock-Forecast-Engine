@@ -121,10 +121,11 @@ class Verification:
 
 def _git_commit_time(path: Path) -> datetime | None:
     """Time of the first git commit that added ``path`` (the public timestamp)."""
+    resolved = path.resolve()
     try:
         out = subprocess.run(
-            ["git", "log", "--diff-filter=A", "--format=%cI", "--", str(path)],
-            cwd=path.parent,
+            ["git", "log", "--diff-filter=A", "--format=%cI", "--", resolved.name],
+            cwd=resolved.parent,
             capture_output=True,
             text=True,
             check=True,

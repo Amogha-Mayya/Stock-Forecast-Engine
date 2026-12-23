@@ -63,13 +63,13 @@ def _naive_utc(dt: datetime) -> datetime:
 def _forecast_symbol(
     ticker: str,
     r: pd.Series,
+    sessions: pd.DatetimeIndex,
     factory: Callable[[], VolModel],
     min_train: int,
     refit_every: int,
     coverage: float,
     made_on: date,
 ) -> Forecast | None:
-    sessions = pd.DatetimeIndex(r.index)
     wf = walk_forward_sigma(factory, r, min_train, refit_every, sessions, include_last=True)
     if wf.empty or pd.Timestamp(wf["made_on"].iloc[-1]).date() != made_on:
         return None  # no price on the forecast day: no forecast
@@ -160,6 +160,7 @@ def forecast_job(
     rets = rets.loc[: pd.Timestamp(made_on)]
     rows: list[tuple[str, Forecast]] = []
     wf = s.walk_forward
+    sessions = pd.DatetimeIndex(rets.index)
     with ProcessPoolExecutor(max_workers=workers, mp_context=_MP) as ex:
         for version, factory in model_versions(s).items():
             futs = [
@@ -167,6 +168,7 @@ def forecast_job(
                     _forecast_symbol,
                     t,
                     rets[t].dropna(),
+                    sessions,
                     factory,
                     wf.min_train_days,
                     wf.refit_every,
@@ -321,7 +323,7 @@ def scoreboard(engine: Engine) -> dict[str, Any]:
             "forecasts_scored": len(sc),
             "void": int((g["status"] == "void").sum()),
             "no_data": int((g["status"] == "no_data").sum()),
-            "coverage": float(sc["covered"].mean()) if len(sc) else None,
+            "coverage": float(sc["covered"].astype(float).mean()) if len(sc) else None,
             "mean_daily_qlike": float(daily["qlike"].mean()) if len(daily) else None,
             "avg_width_pct": float(((sc["upper_80"] - sc["lower_80"]) * 100).mean())
             if len(sc)
@@ -352,5 +354,6 @@ def run_daily(
     scored = score_job(s, engine, now_utc, live_dir)
     recorded = forecast_job(s, engine, now_utc, live_dir)
     board = scoreboard(engine)
+    live_dir.mkdir(parents=True, exist_ok=True)
     (live_dir / "scoreboard.json").write_text(json.dumps(board, indent=2) + "\n")
     return {"data_end": ingest["data_end"], "score": scored, "forecast": recorded}

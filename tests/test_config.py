@@ -54,3 +54,11 @@ def test_training_window_cannot_drop_below_three_years() -> None:
     raw["walk_forward"]["min_train_days"] = 500
     with pytest.raises(ValidationError):
         Settings.model_validate(raw)
+
+
+def test_invalid_live_times_are_rejected() -> None:
+    for bad in ("9:00", "25:00", "09:60", "abc"):
+        raw = _raw()
+        raw["live"]["forecast_deadline_ist"] = bad
+        with pytest.raises((ValidationError, ValueError)):
+            Settings.model_validate(raw)

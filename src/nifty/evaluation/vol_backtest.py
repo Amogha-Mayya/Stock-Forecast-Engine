@@ -80,8 +80,9 @@ def common_rows(fc: pd.DataFrame) -> pd.DataFrame:
     """Keep (ticker, target_date) pairs that every model forecast, so all models are
     scored on identical days."""
     n_models = fc["model"].nunique()
-    ok = fc.dropna(subset=["sigma"]).groupby(["ticker", "target_date"])["model"].transform("size")
-    return fc.loc[fc["sigma"].notna() & (ok == n_models)].copy()
+    valid = fc.dropna(subset=["sigma"])
+    ok = valid.groupby(["ticker", "target_date"])["model"].transform("nunique")
+    return valid.loc[ok == n_models].copy()
 
 
 def daily_loss(fc: pd.DataFrame) -> pd.DataFrame:

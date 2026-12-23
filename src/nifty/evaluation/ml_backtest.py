@@ -118,6 +118,7 @@ def run_ml_backtest(s: Settings) -> dict[str, Any]:
         prev_r2 = ev["oos_r2_vs_zero"]
         rows.append({"model": f"lgbm {name}", "features": feature_columns(groups, panel), **ev})
     out_dir = resolve(s.data.raw_dir).parent / "backtest"
+    out_dir.mkdir(parents=True, exist_ok=True)
     pd.DataFrame({"pred": preds[-1].loc[common], "target": target}).to_parquet(
         out_dir / "ml_predictions.parquet"
     )

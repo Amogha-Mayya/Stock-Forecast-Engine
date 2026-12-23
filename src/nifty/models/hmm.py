@@ -27,7 +27,7 @@ def hmm_observations(index_ret: pd.Series) -> pd.DataFrame:
     """x_t = [daily return in %, log of 10-day realised volatility in %]; past-only."""
     r = index_ret * 100
     vol10 = r.rolling(10, min_periods=10).std()
-    return pd.DataFrame({"ret": r, "logvol": np.log(vol10)}).dropna()
+    return pd.DataFrame({"ret": r, "logvol": np.log(vol10.where(vol10 > 0))}).dropna()
 
 
 def fit_hmm(x: np.ndarray, n_states: int, seed: int) -> GaussianHMM:

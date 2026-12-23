@@ -1,8 +1,4 @@
-"""Command-line entry point: ``uv run nifty <command>``.
-
-Commands that belong to later phases exit with code 2 and say which phase builds
-them, so nobody mistakes a stub for a working pipeline.
-"""
+"""Command-line entry point: ``uv run nifty <command>``."""
 
 from __future__ import annotations
 

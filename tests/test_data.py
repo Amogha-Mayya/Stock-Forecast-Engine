@@ -110,3 +110,21 @@ def test_vix_large_moves_not_flagged(ticker: str) -> None:
     df.iloc[10:, df.columns.get_loc("adj_close")] *= 1.5
     issues = validate_frame(ticker, df, SESSIONS, 0.25, 5)
     assert not [i for i in issues if i.check.startswith("large_move")]
+
+
+def test_validate_filler_handles_unsorted_duplicates() -> None:
+    df = price_frame(date(2024, 1, 1), date(2024, 3, 29))
+    df.iloc[10, df.columns.get_loc("close")] = df.iloc[9]["close"]
+    df.iloc[10, df.columns.get_loc("volume")] = 0.0
+    shuffled = df.iloc[::-1]
+    issues = validate_frame("X.NS", shuffled, SESSIONS, 0.25, 5)
+    assert [i.date for i in issues if i.check == "zero_volume_filler"] == [str(df.index[10].date())]
+
+
+def test_load_events_keeps_empty_strings(tmp_path: Path) -> None:
+    from nifty.data.validate import load_events
+
+    p = tmp_path / "events.csv"
+    p.write_text("ticker,date,action,reason\nAAA.NS,2024-01-02,keep,\n", encoding="utf-8")
+    df = load_events(p)
+    assert df.loc[0, "reason"] == ""

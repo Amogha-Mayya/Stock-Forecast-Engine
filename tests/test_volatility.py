@@ -137,3 +137,19 @@ def test_diebold_mariano() -> None:
 def test_kupiec() -> None:
     assert kupiec_pof(200, 1000, 0.2).p_value == pytest.approx(1.0)
     assert kupiec_pof(300, 1000, 0.2).p_value < 1e-6
+
+
+def test_common_rows_ignores_duplicates_and_nans() -> None:
+    from nifty.evaluation.vol_backtest import common_rows
+
+    d1, d2 = pd.Timestamp("2024-01-02"), pd.Timestamp("2024-01-03")
+    fc = pd.DataFrame(
+        {
+            "ticker": ["A", "A", "A", "A"],
+            "target_date": [d1, d1, d2, d2],
+            "model": ["m1", "m1", "m1", "m2"],  # d1 has duplicate m1 and missing m2
+            "sigma": [0.01, 0.01, 0.01, 0.02],
+        }
+    )
+    out = common_rows(fc)
+    assert list(out["target_date"]) == [d2, d2]

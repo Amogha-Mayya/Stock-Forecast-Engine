@@ -66,3 +66,18 @@ def test_portfolio_series_drawdown() -> None:
     )
     out = portfolio_series(nav)
     assert out["drawdown"]["x"] == [0.0, 0.0, -0.25]
+
+
+def test_mount_static_skips_missing_dashboard_dir(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from fastapi import FastAPI
+
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "index.html").write_text("ok")
+    missing_dash = tmp_path / "no_dashboard"
+    monkeypatch.setattr(app_module, "DASHBOARD", missing_dash)
+    a = FastAPI()
+    app_module._mount_static(a, dist)
+    assert TestClient(a).get("/").text == "ok"

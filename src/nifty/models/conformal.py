@@ -61,6 +61,15 @@ def adaptive_conformal(
     The first ``window`` rows have no history and get NaN ranges.
     ``gamma = 0`` gives ordinary rolling (split) conformal with no adaptation.
     """
+    mean = np.asarray(mean, dtype=float)
+    sigma = np.asarray(sigma, dtype=float)
+    ret = np.asarray(ret, dtype=float)
+    if not (len(mean) == len(sigma) == len(ret)):
+        raise ValueError("mean, sigma and ret must have the same length")
+    if not (np.isfinite(mean).all() and np.isfinite(sigma).all() and np.isfinite(ret).all()):
+        raise ValueError("mean, sigma and ret must be finite")
+    if (sigma <= 0).any():
+        raise ValueError("sigma must be positive")
     alpha = 1 - coverage
     n = len(ret)
     scores = np.abs(ret - mean) / sigma

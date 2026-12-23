@@ -79,3 +79,19 @@ def test_block_bootstrap_shares_blocks_across_strategies() -> None:
 
 def test_max_drawdown() -> None:
     assert max_drawdown(pd.Series([100, 120, 60, 130])) == pytest.approx(-0.5)
+
+
+def test_rebase_at_first_index_has_no_nans() -> None:
+    from nifty.portfolio.run import _rebase
+
+    res = simulate(
+        _rets(10),
+        pd.DatetimeIndex([DATES[5]]),
+        lambda t: pd.Series({"A": 1.0}),
+        100.0,
+        0.0,
+        DATES[0],
+    )
+    rebased = _rebase(res, DATES[0], 100.0)
+    assert rebased.nav.notna().all()
+    assert rebased.nav.iloc[0] == pytest.approx(100.0)

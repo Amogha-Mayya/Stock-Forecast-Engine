@@ -34,7 +34,9 @@ function dateTicks(dates: string[], n: number): number[] {
 }
 
 const shortDate = (d: string, span: number) =>
-  span > 400 ? d.slice(0, 4) : new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  span > 400
+    ? d.slice(0, 4)
+    : new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 type Tip = { x: number; y: number; content: ReactNode } | null;
 
@@ -75,7 +77,10 @@ export function LineChart({
   const ih = height - m.t - m.b;
   const tf = (v: number) => (log ? Math.log10(v) : v);
   const { lo, hi } = useMemo(() => {
-    const all = series.flatMap((s) => s.values.filter((v): v is number => v != null).map(tf));
+    const all = series.flatMap((s) =>
+      s.values.filter((v): v is number => v != null && (!log || v > 0)).map(tf),
+    );
+    if (all.length === 0) return { lo: 0, hi: 1 };
     let lo = Math.min(...all);
     let hi = Math.max(...all);
     if (zeroLine) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
@@ -187,11 +192,23 @@ export function BandChart({ rows, height = 300 }: { rows: [string, number | null
   const iw = width - m.l - m.r;
   const ih = height - m.t - m.b;
   const vals = rows.flatMap((r) => [r[1], r[2], r[3]]).filter((v): v is number => v != null);
-  const ext = Math.max(...vals.map(Math.abs)) * 1.05 || 0.05;
+  const ext = vals.length > 0 ? Math.max(...vals.map(Math.abs)) * 1.05 || 0.05 : 0.05;
   const x = (i: number) => m.l + (rows.length > 1 ? (i / (rows.length - 1)) * iw : 0);
   const y = (v: number) => m.t + ih / 2 - (v / ext) * (ih / 2);
-  const upper = rows.map((r, i) => `${i ? "L" : "M"}${x(i)},${y(r[2] ?? 0)}`).join("");
-  const lower = rows.map((_, j) => { const i = rows.length - 1 - j; return `L${x(i)},${y(rows[i][1] ?? 0)}`; }).join("");
+  const bandPaths: string[] = [];
+  let seg: number[] = [];
+  const flushSeg = () => {
+    if (seg.length === 0) return;
+    const upper = seg.map((idx, k) => `${k ? "L" : "M"}${x(idx)},${y(rows[idx][2] as number)}`).join("");
+    const lower = [...seg].reverse().map((idx) => `L${x(idx)},${y(rows[idx][1] as number)}`).join("");
+    bandPaths.push(`${upper}${lower}Z`);
+    seg = [];
+  };
+  rows.forEach((r, i) => {
+    if (r[1] != null && r[2] != null) seg.push(i);
+    else flushSeg();
+  });
+  flushSeg();
   const ticks = niceTicks(-ext, ext, 4);
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -220,7 +237,9 @@ export function BandChart({ rows, height = 300 }: { rows: [string, number | null
         {dateTicks(rows.map((r) => r[0]), Math.max(2, Math.floor(iw / 90))).map((i) => (
           <text key={i} x={x(i)} y={height - 6} textAnchor="middle">{shortDate(rows[i][0], rows.length)}</text>
         ))}
-        <path d={`${upper}${lower}Z`} fill="var(--band)" stroke="var(--band-edge)" strokeWidth={1} />
+        {bandPaths.map((d, i) => (
+          <path key={i} d={d} fill="var(--band)" stroke="var(--band-edge)" strokeWidth={1} />
+        ))}
         {rows.map((r, i) =>
           r[3] == null ? null : inside(r) ? (
             <circle key={i} cx={x(i)} cy={y(r[3])} r={2.5} fill="var(--ink-2)" />
@@ -253,8 +272,8 @@ export function RankedBars({ items, format, title }: { items: { label: string; v
   const [hover, setHover] = useState<number | null>(null);
   const rowH = 30;
   const labelW = Math.min(170, width * 0.42);
-  const max = Math.max(...items.map((d) => d.value));
-  const min = Math.min(0, ...items.map((d) => d.value));
+  const max = items.length > 0 ? Math.max(...items.map((d) => d.value)) : 1;
+  const min = items.length > 0 ? Math.min(0, ...items.map((d) => d.value)) : 0;
   const iw = width - labelW - 64;
   const sx = (v: number) => ((v - min) / (max - min || 1)) * iw;
   return (

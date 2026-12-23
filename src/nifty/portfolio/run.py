@@ -66,9 +66,12 @@ def simulate_strategies(
 
     def w_cvar(t: pd.Timestamp) -> pd.Series | None:
         names = eligible(scen, t, prices)
-        if len(names) * p.max_weight < 1:
+        if len(names) * p.max_weight < 1 - 1e-9:
             return None
-        return pd.Series(min_cvar_weights(scenarios(scen, t, names), p.max_weight), index=names)
+        scen_arr = scenarios(scen, t, names)
+        if len(scen_arr) < 2:
+            return None
+        return pd.Series(min_cvar_weights(scen_arr, p.max_weight), index=names)
 
     def w_equal(t: pd.Timestamp) -> pd.Series | None:
         names = eligible(scen, t, prices)
@@ -145,7 +148,6 @@ def run_portfolio_backtest(s: Settings) -> dict[str, Any]:
 def _rebase(sim: Any, first: pd.Timestamp, capital: float) -> Any:
     """Start every strategy from the same day and the same rupees."""
     r = sim.daily_return.loc[first:].copy()
-    r.iloc[0] = sim.nav.loc[first] / sim.nav.shift(1).loc[first] - 1
     sim.daily_return = r
     sim.nav = capital * (1 + r).cumprod()
     sim.turnover = sim.turnover.loc[first:]

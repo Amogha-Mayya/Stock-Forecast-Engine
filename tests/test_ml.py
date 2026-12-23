@@ -80,3 +80,9 @@ def test_ml_walk_forward_trains_only_on_known_targets() -> None:
     da = a.index.get_level_values("date")
     assert da.min() == SESS[756]
     pd.testing.assert_series_equal(a[da < cut], b[b.index.get_level_values("date") < cut])
+
+
+def test_hmm_observations_drops_zero_vol_rows() -> None:
+    r = pd.Series(0.0, index=SESS[:30])
+    obs = hmm_observations(r)
+    assert obs.empty

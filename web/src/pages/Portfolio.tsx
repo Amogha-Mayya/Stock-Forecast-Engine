@@ -9,8 +9,9 @@ const NAMES: Record<string, { label: string; color: string }> = {
 };
 
 export default function Portfolio() {
-  const { data: s } = useData<Summary>("summary");
-  const { data: ps } = useData<PortfolioSeries>("portfolio_series");
+  const { data: s, error: sumErr } = useData<Summary>("summary");
+  const { data: ps, error: psErr } = useData<PortfolioSeries>("portfolio_series");
+  if (sumErr || psErr) return <div className="empty">Failed to load data: {sumErr ?? psErr}</div>;
   const p = s?.portfolio;
   if (!p) return <div className="empty">Loading…</div>;
   const keys = Object.keys(p.table);

@@ -47,13 +47,12 @@ const cache = new Map<string, Promise<unknown>>();
 
 export function load<T>(name: string): Promise<T> {
   if (!cache.has(name)) {
-    cache.set(
-      name,
-      fetch(`data/${name}.json`).then((r) => {
-        if (!r.ok) throw new Error(`${name}: ${r.status}`);
-        return r.json();
-      }),
-    );
+    const p = fetch(`data/${name}.json`).then((r) => {
+      if (!r.ok) throw new Error(`${name}: ${r.status}`);
+      return r.json();
+    });
+    p.catch(() => cache.delete(name));
+    cache.set(name, p);
   }
   return cache.get(name) as Promise<T>;
 }
@@ -62,7 +61,12 @@ export function useData<T>(name: string): { data: T | null; error: string | null
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    load<T>(name).then(setData, (e: Error) => setError(e.message));
+    let alive = true;
+    load<T>(name).then(
+      (d) => { if (alive) setData(d); },
+      (e: Error) => { if (alive) setError(e.message); },
+    );
+    return () => { alive = false; };
   }, [name]);
   return { data, error };
 }

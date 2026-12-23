@@ -142,3 +142,49 @@ def test_scores_reference_real_forecasts(env) -> None:  # type: ignore[no-untype
             )
         ).all()
     assert rows and all(r[0] is not None for r in rows)
+
+
+def test_forecast_symbol_drops_gap_returns_using_full_sessions() -> None:
+    import pandas as pd
+
+    from nifty.data import calendar
+    from nifty.evaluation.walkforward import walk_forward_sigma
+    from nifty.live.jobs import _forecast_symbol
+    from nifty.models.volatility import EWMA
+    from tests.fixtures import garch_returns
+
+    sessions = calendar.sessions(date(2019, 1, 1), date(2024, 1, 31))
+    r = pd.Series(garch_returns(len(sessions), seed=7), index=sessions)
+    # Remove a day right before the end: without full sessions, the return across
+    # the gap is treated as a 1-day target inside ACI history.
+    r_with_gap = r.drop(sessions[-3])
+    wf_full = walk_forward_sigma(lambda: EWMA(0.94), r_with_gap, 756, 21, sessions)
+    wf_bad = walk_forward_sigma(
+        lambda: EWMA(0.94), r_with_gap, 756, 21, pd.DatetimeIndex(r_with_gap.index)
+    )
+    assert len(wf_bad) == len(wf_full) + 1
+    assert sessions[-2] not in set(wf_full["target_date"])
+    f_full = _forecast_symbol(
+        "AAA.NS", r_with_gap, sessions, lambda: EWMA(0.94), 756, 21, 0.8, sessions[-1].date()
+    )
+    assert f_full is not None
+    assert f_full.target_date == calendar.next_session(sessions[-1].date())
+
+
+def test_git_commit_time_handles_relative_path(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: dict[str, object] = {}
+
+    class _Res:
+        stdout = "2026-12-08T14:05:00+00:00\n"
+
+    def _fake_run(cmd: list[str], cwd: Path, **_kw: object) -> _Res:
+        seen["cmd"] = cmd
+        seen["cwd"] = cwd
+        return _Res()
+
+    monkeypatch.setattr(commit.subprocess, "run", _fake_run)
+    rel = Path("live/commitments/2026-12-09.json")
+    ts = commit._git_commit_time(rel)
+    assert ts is not None
+    assert seen["cwd"] == rel.resolve().parent
+    assert seen["cmd"][-1] == rel.name  # type: ignore[index]
